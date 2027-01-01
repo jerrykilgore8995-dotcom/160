@@ -1,0 +1,61 @@
+name: 160 MKII ratio-calibrated Windows VST3
+on:
+  push:
+    branches: [mkii-ratio-calibration-trial]
+  workflow_dispatch:
+jobs:
+  windows-vst3:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          path-type: inherit
+          install: mingw-w64-ucrt-x86_64-gcc
+      - name: Compile synchronous reduced 200/208 runtime
+        shell: msys2 {0}
+        run: |
+          set -euo pipefail
+          mkdir -p staging/runtime
+          g++ -std=c++20 -O3 -march=x86-64-v3 -shared -static mkii/native/vintage/RealtimeRuntime.cpp -o staging/runtime/160-native.dll
+          g++ -std=c++20 -O3 -march=x86-64-v3 mkii/native/vintage/rt_benchmark.cpp -o staging/runtime/rt-benchmark.exe
+          staging/runtime/rt-benchmark.exe | tee staging/runtime/benchmark.json
+      - name: Build Windows x64 VST3 with existing MKII editor
+        shell: pwsh
+        run: |
+          cmake -S mkii -B build-rt -A x64 -DMKII_NATIVE_RUNTIME=ON -DMKII_REDUCED_RUNTIME=ON
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          cmake --build build-rt --config Release --target Circuit160_VST3 Vst3ReducedSmoke --parallel 4
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $vst = (Resolve-Path "build-rt/Circuit160_artefacts/Release/VST3/160 MKII.vst3").Path
+          $resources = Join-Path $vst "Contents/Resources/Native"
+          New-Item -ItemType Directory -Force $resources | Out-Null
+          Copy-Item "staging/runtime/160-native.dll" $resources
+          New-Item -ItemType Directory -Force package | Out-Null
+          Copy-Item $vst package -Recurse
+          Copy-Item circuit/vintage/REALTIME_REDUCTION.md package
+      - name: Load actual VST3, render GUI and test 44.1kHz 512-frame callbacks
+        shell: pwsh
+        run: |
+          $vst = (Resolve-Path "package/160 MKII.vst3").Path
+          & "build-rt/Vst3ReducedSmoke_artefacts/Release/Vst3ReducedSmoke.exe" $vst | Tee-Object -FilePath "package/vst3-smoke.txt"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Copy-Item "160-MKII-faceplate.png" package
+          Copy-Item "staging/runtime/benchmark.json" package
+      - name: Verify packaged DLL ratio calibration, timing and response
+        shell: pwsh
+        run: |
+          python -m pip install numpy
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $dll = (Resolve-Path "package/160 MKII.vst3/Contents/Resources/Native/160-native.dll").Path
+          python mkii/native/vintage/validate_packaged_ratio.py $dll package/ratio-validation.json
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Copy-Item circuit/vintage/RATIO_CALIBRATION_TRIAL.md package
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: 160-MKII-200-208-Ratio-Calibrated-Windows-x64
+          path: package
+          if-no-files-found: error
