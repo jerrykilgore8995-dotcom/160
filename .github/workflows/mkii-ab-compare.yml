@@ -1,0 +1,40 @@
+name: MKII THAT vs 200-208 direct DLL measurement
+on:
+  push:
+    branches: [mkii-ab-comparison]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  comparison:
+    runs-on: windows-2022
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy
+      - uses: actions/download-artifact@v4
+        with:
+          name: 160-MKII-Windows-x64-VST3-HF-Calibrated-Warm-Start
+          run-id: 44507416484
+          github-token: ${{ github.token }}
+          path: old
+      - uses: actions/download-artifact@v4
+        with:
+          name: 160-MKII-200-208-RealTime-Windows-x64
+          run-id: 53153480751
+          github-token: ${{ github.token }}
+          path: new
+      - name: Directly test both shipped native DLLs at calibrated levels
+        shell: pwsh
+        run: |
+          python -u measurement/compare_mkii.py old new | Tee-Object -FilePath AB-results.jsonl
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: MKII-THAT-vs-200-208-measurements
+          path: AB-results.jsonl
