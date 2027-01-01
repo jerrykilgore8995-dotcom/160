@@ -42,7 +42,7 @@ class Engine:
 def tone(e,f,level,threshold=3,ratio=1,makeup=0,duration=.5,window=.2):
     t=np.arange(round(FS*duration))/FS;x=pk(level)*np.sin(2*np.pi*f*t)
     y,m=e.render(x,threshold,ratio,makeup)
-    n=round(FS*window);y=y[-n:];t=t[-n:];x=x[-n:]
+    n=round(FS*window);guard=round(FS*.05);y=y[-n-guard:-guard];t=t[-n-guard:-guard];x=x[-n-guard:-guard]
     z=amp(y,t,f);h=[100*abs(amp(y,t,f*k)/z) for k in range(2,21) if k*f<FS/2]
     fundamental=np.real(z*np.exp(2j*np.pi*f*t))
     residual=y-y.mean()-fundamental
@@ -69,12 +69,12 @@ def timing(e,step,ratio):
     return dict(step_dB=step,ratio=ratio,GR_delta_dB=d,attack_ms=cross(200,350,lo+.63*d,True),release63_ms=cross(350,len(g),lo+.37*d,False),central_release_dB_s=slope,**m)
 def imd(e,compressed):
     t=np.arange(FS//2)/FS;p=pk(0);x=p*(.8*np.cos(2*np.pi*50*t)+.2*np.cos(2*np.pi*7000*t))
-    th=.1254 if compressed else 3.;y,m=e.render(x,th,4,0);y=y[-8820:];t=t[-8820:]
+    th=.1254 if compressed else 3.;y,m=e.render(x,th,4,0);y=y[-11025:-2205];t=t[-11025:-2205]
     z=amp(y,t,7000);v=[amp(y,t,7000+50*i)/z for i in range(-12,13) if i!=0]
     a=[amp(y,t,7000+50*i)/z+np.conj(amp(y,t,7000-50*i)/z) for i in range(1,13)]
     return dict(compressed=compressed,sideband_rss_pct=float(100*np.linalg.norm(v)),AM_IMD_pct=float(100*np.linalg.norm(a)),**m)
 def noise(e,makeup):
-    y,m=e.render(np.zeros(FS*2),3,1,makeup);y=y[FS:];dc=float(y.mean());y=y-dc;z=np.fft.rfft(y)/len(y);f=np.fft.rfftfreq(len(y),1/FS);band=(f>=20)&(f<=20000);rms=np.sqrt(2*np.sum(abs(z[band])**2))*VPK
+    y,m=e.render(np.zeros(round(FS*2.2)),3,1,makeup);y=y[FS:2*FS];dc=float(y.mean());y=y-dc;z=np.fft.rfft(y)/len(y);f=np.fft.rfftfreq(len(y),1/FS);band=(f>=20)&(f<=20000);rms=np.sqrt(2*np.sum(abs(z[band])**2))*VPK
     return dict(makeup=makeup,noise_uVrms=float(rms*1e6),noise_dBu=db(rms/.775),dc_mV=dc*VPK*1000,hum120_uVrms=float(2**.5*abs(z[120])*VPK*1e6),**m)
 def main():
     for name,root in [("THAT",sys.argv[1]),("200_208",sys.argv[2])]:
