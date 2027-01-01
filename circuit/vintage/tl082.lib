@@ -1,0 +1,41 @@
+* Archived TL082 Boyle-family JFET macro, source https://ltwiki.org/files/SPICE_MODEL_LIB-copyright.htm
+* Five pins: +input -input +rail -rail output. Candidate, not full transistor die.
+.subckt TL082 P N VP VN Y
+C1 D1 D2 2.412p
+C2 GM FB 18p
+CSS T REF 5.4p
+DCP Y HI DY
+DCN LO Y DY
+DLP LIM LP DX
+DLN LN LIM DX
+DP VN VP DX
+EREF1 REF REF2 VP 0 .5
+EREF2 REF2 0 VN 0 .5
+FFB1 FB REF VB 3.467e6
+FFB2 FB REF VC -1e3
+FFB3 FB REF VE 1e3
+FFB4 FB REF VLP 3e6
+FFB5 FB REF VLN -3e6
+GDI GM 0 D1 D2 339.3u
+GCM 0 GM T REF 17.01n
+ISS T VN 234u
+HLIM LIM 0 VLIM 1k
+J1 D1 N T JX
+J2 D2 P T JX
+R2 GM M 100k
+RD1 VP D1 2.947k
+RD2 VP D2 2.947k
+RO1 DRV Y 50
+RO2 FB REF 170
+RP VP VN 20k
+RSS T REF 854.7k
+VB M 0 0
+VC VP HI 1.5
+VE LO VN 1.5
+VLIM FB DRV 0
+VLP LP 0 50
+VLN 0 LN 50
+.model DX D(IS=800a RS=1)
+.model DY D(IS=800a RS=1m CJO=10p)
+.model JX NJF(IS=2.5p BETA=984.2u VTO=-1)
+.ends TL082

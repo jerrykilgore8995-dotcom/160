@@ -1,0 +1,30 @@
+* SSL-derived charge, leakage and ESR policy. No default invented nonlinear coefficients.
+* Native SPICE R produces Johnson noise. R leakage is a conductance.
+* Optional dielectric absorption branches disabled by default until characterized.
+.subckt CAP_PHYS A B params: C=1u ESR=0.01 RLEAK=1e12 CDA=1e-18 RDA=1e12
+RESR A X {ESR}
+CMAIN X B {C}
+RLEAK X B {RLEAK}
+RDA X Z {RDA}
+CDA Z B {CDA}
+.ends CAP_PHYS
+
+* Film surrogate: PET dispersion/ESR fit from prior RevA passive bench.
+* WIMA PET loss maxima used as fit constraints; not extracted vintage parts.
+.subckt CAP_FILM A B params: C=1u A2=3.035539086196873e-7 A3=1.800201314494379e-8
+RESR A X {0.0013686868686868686/(6283.185307179586*C)}
+CMAIN X B Q='(C*0.9867373737373737)*(v(X,B)+A2*v(X,B)^2+A3*v(X,B)^3)'
+RLEAK X B 10g
+RDA X Z {0.00015915494309189535/(C*0.013262626262626264)}
+CDA Z B {C*0.013262626262626264}
+.ends CAP_FILM
+
+* Polar aluminum electrolytic surrogate: charge coefficients from prior
+* YXF specimen, not measured on the original 160. Board ESR remains explicit.
+.subckt CAP_ELEC A B params: C=1u ESR=1 A2=0.00015463073515272892 A3=9.636238987005411e-6 RLEAK=1e9
+RESR A X {ESR}
+CMAIN X B Q='C*(v(X,B)+A2*v(X,B)^2+A3*v(X,B)^3)'
+RLEAK X B {RLEAK}
+RDA X Z 1e12
+CDA Z B 1e-18
+.ends CAP_ELEC

@@ -1,0 +1,83 @@
+name: 160 MKII original 200 and 208 engineering build
+on:
+  push:
+    branches: [160-mkii-vintage-200-208]
+  workflow_dispatch:
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libngspice0 libsuitesparse-dev python3-numpy
+      - name: Flatten original-module circuit
+        run: python3 mkii/native/vintage/compile_pass9.py circuit/vintage/native_pass9_fixed_rail.cir circuit/vintage/bias_reference.raw staging/generated/Deck.hpp
+      - name: Build physical solver and MKII processing pipeline
+        run: |
+          g++ -std=c++20 -O3 -DMKII_USE_UMFPACK -I staging/generated mkii/native/vintage/probe_rate.cpp -lumfpack -o staging/probe
+          g++ -std=c++20 -O2 -pthread -DMKII_USE_UMFPACK -I staging/generated mkii/native/vintage/pipeline_probe.cpp -lumfpack -o staging/pipeline
+      - name: Run transistor circuit and pipeline tests
+        run: |
+          set -o pipefail
+          staging/probe 44100 512 .01 1 1.228 0 | tee staging/unity.json
+          staging/probe 44100 512 .1259 4 .2 0 | tee staging/compression.json
+          staging/probe 44100 512 .5 4 .2 0 | tee staging/hot.json
+          staging/pipeline | tee staging/pipeline.txt
+      - name: Run detector timing from SPICE
+        working-directory: circuit/vintage
+        run: |
+          set -o pipefail
+          for db in 10 20 30; do
+            python3 rms_pass9_timing.py "$db" -20 | tee "../../staging/timing-$db.txt"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: 160-MKII-vintage-validation
+          path: staging/*.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: 160-MKII-vintage-timing-and-pipeline
+          path: staging/*.txt
+  windows-engineering:
+    runs-on: windows-2022
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python mkii/native/vintage/compile_pass9.py circuit/vintage/native_pass9_fixed_rail.cir circuit/vintage/bias_reference.raw staging/generated/Deck.hpp
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          path-type: inherit
+          install: mingw-w64-ucrt-x86_64-gcc
+      - name: Compile vintage native runtime, no modern VCA or RMS model
+        shell: msys2 {0}
+        run: |
+          set -euo pipefail
+          mkdir -p staging/runtime
+          g++ -std=c++20 -O3 -march=x86-64-v3 -pthread -shared -static -I staging/generated mkii/native/Runtime.cpp -o staging/runtime/160-native.dll
+          g++ -std=c++20 -O3 -march=x86-64-v3 -pthread -I staging/generated mkii/native/vintage/pipeline_probe.cpp -o staging/pipeline.exe
+          staging/pipeline.exe
+      - name: Build unchanged MKII plugin host with vintage runtime
+        shell: pwsh
+        run: |
+          cmake -S mkii -B build-vintage -A x64 -DMKII_NATIVE_RUNTIME=ON
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          cmake --build build-vintage --config Release --target Circuit160_VST3 --parallel 4
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $vst = (Resolve-Path "build-vintage/Circuit160_artefacts/Release/VST3/160 MKII.vst3").Path
+          $resources = Join-Path $vst "Contents/Resources/Native"
+          New-Item -ItemType Directory -Force $resources | Out-Null
+          Copy-Item "staging/runtime/160-native.dll" $resources
+          New-Item -ItemType Directory -Force engineering | Out-Null
+          Copy-Item $vst engineering -Recurse
+          Copy-Item circuit/vintage/README.md engineering
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 160-MKII-VINTAGE-OFFLINE-ENGINEERING-NOT-REALTIME
+          path: engineering
+          if-no-files-found: error

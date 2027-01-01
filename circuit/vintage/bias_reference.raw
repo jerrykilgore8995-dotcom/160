@@ -1,0 +1,767 @@
+Title: dbx 160vu pass7 integrated physical engineering candidate - not qualified for production
+Date: Thu Dec 31 19:32:32  2026
+Command: ngspice-44.2, Build Sun Jan 12 08:19:15 UTC 2025
+Plotname: Transient Analysis
+Flags: real
+No. Variables: 379
+No. Points: 1
+Variables:
+	0	time	time
+	1	v(a3)	voltage
+	2	v(a3n)	voltage
+	3	v(a3p)	voltage
+	4	i(b.xoa1.bdrv)	current
+	5	i(b.xoa5a.bdrv)	current
+	6	i(b.xoa5b.bdrv)	current
+	7	v(bn)	voltage
+	8	v(bootn)	voltage
+	9	v(bootp)	voltage
+	10	v(bp)	voltage
+	11	v(coldint)	voltage
+	12	v(compamp)	voltage
+	13	v(ctrl)	voltage
+	14	v(drive)	voltage
+	15	v(driver_in)	voltage
+	16	i(e.xoa3.eref1)	current
+	17	i(e.xoa3.eref2)	current
+	18	i(e.xoa3b.eref1)	current
+	19	i(e.xoa3b.eref2)	current
+	20	i(e.xoa4.eref1)	current
+	21	i(e.xoa4.eref2)	current
+	22	i(e.xoa4b.eref1)	current
+	23	i(e.xoa4b.eref2)	current
+	24	v(e1)	voltage
+	25	v(e2)	voltage
+	26	v(e5)	voltage
+	27	v(e6)	voltage
+	28	v(en)	voltage
+	29	v(ep)	voltage
+	30	v(err723)	voltage
+	31	v(f34)	voltage
+	32	v(f35)	voltage
+	33	v(fb723)	voltage
+	34	i(h.xoa3.hlim)	current
+	35	i(h.xoa3b.hlim)	current
+	36	i(h.xoa4.hlim)	current
+	37	i(h.xoa4b.hlim)	current
+	38	v(hotint)	voltage
+	39	v(inm0)	voltage
+	40	v(inp0)	voltage
+	41	v(iv)	voltage
+	42	v(lampfeed)	voltage
+	43	v(ledbot)	voltage
+	44	v(leddn)	voltage
+	45	v(ledtop)	voltage
+	46	v(ledup)	voltage
+	47	v(level)	voltage
+	48	v(levsum)	voltage
+	49	v(levtrim)	voltage
+	50	v(limb)	voltage
+	51	v(m49)	voltage
+	52	v(m50)	voltage
+	53	v(m51)	voltage
+	54	v(m56)	voltage
+	55	v(m59)	voltage
+	56	v(m62)	voltage
+	57	v(m79)	voltage
+	58	v(makeup)	voltage
+	59	v(mcoil)	voltage
+	60	v(meterdrv)	voltage
+	61	v(meterfb)	voltage
+	62	v(metern)	voltage
+	63	v(meterp)	voltage
+	64	v(muteb)	voltage
+	65	v(muteg)	voltage
+	66	v(mutehf)	voltage
+	67	v(mutehold)	voltage
+	68	v(muterect)	voltage
+	69	v(mutetimer)	voltage
+	70	v(nbase)	voltage
+	71	v(npre)	voltage
+	72	v(oa1c1)	voltage
+	73	v(oa1c8)	voltage
+	74	v(oa1drv)	voltage
+	75	v(oa1p)	voltage
+	76	v(oa6c1)	voltage
+	77	v(oa6c8)	voltage
+	78	v(oa6c22)	voltage
+	79	v(oa6drv)	voltage
+	80	v(oa6n)	voltage
+	81	v(oa6p)	voltage
+	82	v(oa6vn)	voltage
+	83	v(oa6vp)	voltage
+	84	v(out723)	voltage
+	85	v(outminus)	voltage
+	86	v(outplus)	voltage
+	87	v(p34)	voltage
+	88	v(p35)	voltage
+	89	v(pbase)	voltage
+	90	v(r43top)	voltage
+	91	v(ratioamp)	voltage
+	92	v(ratiofb)	voltage
+	93	v(ratiow)	voltage
+	94	v(rectfb)	voltage
+	95	v(rectmid)	voltage
+	96	v(rectout)	voltage
+	97	v(ref723)	voltage
+	98	v(ref723f)	voltage
+	99	v(rmsac)	voltage
+	100	v(rmsc)	voltage
+	101	v(rmsin)	voltage
+	102	v(rmsout)	voltage
+	103	v(rmss)	voltage
+	104	v(rmssym)	voltage
+	105	v(rmstrim)	voltage
+	106	v(s1)	voltage
+	107	v(s2)	voltage
+	108	v(seca)	voltage
+	109	v(secb)	voltage
+	110	v(sense723)	voltage
+	111	v(thfb)	voltage
+	112	v(thresh)	voltage
+	113	v(thsum)	voltage
+	114	v(trackref)	voltage
+	115	i(v.xoa1.vsense)	current
+	116	i(v.xoa3.vb)	current
+	117	i(v.xoa3.vc)	current
+	118	i(v.xoa3.ve)	current
+	119	i(v.xoa3.vlim)	current
+	120	i(v.xoa3.vln)	current
+	121	i(v.xoa3.vlp)	current
+	122	i(v.xoa3b.vb)	current
+	123	i(v.xoa3b.vc)	current
+	124	i(v.xoa3b.ve)	current
+	125	i(v.xoa3b.vlim)	current
+	126	i(v.xoa3b.vln)	current
+	127	i(v.xoa3b.vlp)	current
+	128	i(v.xoa4.vb)	current
+	129	i(v.xoa4.vc)	current
+	130	i(v.xoa4.ve)	current
+	131	i(v.xoa4.vlim)	current
+	132	i(v.xoa4.vln)	current
+	133	i(v.xoa4.vlp)	current
+	134	i(v.xoa4b.vb)	current
+	135	i(v.xoa4b.vc)	current
+	136	i(v.xoa4b.ve)	current
+	137	i(v.xoa4b.vlim)	current
+	138	i(v.xoa4b.vln)	current
+	139	i(v.xoa4b.vlp)	current
+	140	i(v.xoa5a.vsense)	current
+	141	i(v.xoa5b.vsense)	current
+	142	v(vcaac)	voltage
+	143	v(vcapo)	voltage
+	144	v(vcas)	voltage
+	145	v(vcin)	voltage
+	146	v(vcout)	voltage
+	147	i(vinm)	current
+	148	i(vinp)	current
+	149	v(vn)	voltage
+	150	v(vn24)	voltage
+	151	v(vp)	voltage
+	152	v(vp24)	voltage
+	153	v(vpv)	voltage
+	154	i(vsec1)	current
+	155	i(vsec2)	current
+	156	v(x200.b)	voltage
+	157	v(x200.de)	voltage
+	158	v(x200.jd)	voltage
+	159	v(x200.l)	voltage
+	160	v(x200.nb)	voltage
+	161	v(x200.nb2)	voltage
+	162	v(x200.ncomp)	voltage
+	163	v(x200.ne2)	voltage
+	164	v(x200.pb)	voltage
+	165	v(x200.u)	voltage
+	166	v(x208.cf)	voltage
+	167	v(x208.comp1)	voltage
+	168	v(x208.comp2)	voltage
+	169	v(x208.comp8)	voltage
+	170	v(x208.comp28)	voltage
+	171	v(x208.dlog)	voltage
+	172	v(x208.log)	voltage
+	173	v(x208.log2)	voltage
+	174	v(x208.ref)	voltage
+	175	v(x208.sub)	voltage
+	176	v(x208.xic1.xcore.b9)	voltage
+	177	v(x208.xic1.xcore.b11)	voltage
+	178	v(x208.xic1.xcore.b13)	voltage
+	179	v(x208.xic1.xcore.b19)	voltage
+	180	v(x208.xic1.xcore.b21)	voltage
+	181	v(x208.xic1.xcore.b22)	voltage
+	182	v(x208.xic1.xcore.bal)	voltage
+	183	v(x208.xic1.xcore.e1)	voltage
+	184	v(x208.xic1.xcore.e2)	voltage
+	185	v(x208.xic1.xcore.e5)	voltage
+	186	v(x208.xic1.xcore.e9)	voltage
+	187	v(x208.xic1.xcore.e14)	voltage
+	188	v(x208.xic1.xcore.e19)	voltage
+	189	v(x208.xic1.xcore.e21)	voltage
+	190	v(x208.xic1.xcore.ep)	voltage
+	191	v(x208.xic1.xcore.eref)	voltage
+	192	v(x208.xic1.xcore.esink)	voltage
+	193	v(x208.xic1.xcore.f7)	voltage
+	194	v(x208.xic1.xcore.ibias)	voltage
+	195	v(x208.xic1.xcore.tail)	voltage
+	196	v(x208.xic1.xcore.top)	voltage
+	197	v(x208.xic2.xcore.b9)	voltage
+	198	v(x208.xic2.xcore.b11)	voltage
+	199	v(x208.xic2.xcore.b13)	voltage
+	200	v(x208.xic2.xcore.b19)	voltage
+	201	v(x208.xic2.xcore.b21)	voltage
+	202	v(x208.xic2.xcore.b22)	voltage
+	203	v(x208.xic2.xcore.bal)	voltage
+	204	v(x208.xic2.xcore.e1)	voltage
+	205	v(x208.xic2.xcore.e2)	voltage
+	206	v(x208.xic2.xcore.e5)	voltage
+	207	v(x208.xic2.xcore.e9)	voltage
+	208	v(x208.xic2.xcore.e14)	voltage
+	209	v(x208.xic2.xcore.e19)	voltage
+	210	v(x208.xic2.xcore.e21)	voltage
+	211	v(x208.xic2.xcore.ep)	voltage
+	212	v(x208.xic2.xcore.eref)	voltage
+	213	v(x208.xic2.xcore.esink)	voltage
+	214	v(x208.xic2.xcore.f7)	voltage
+	215	v(x208.xic2.xcore.ibias)	voltage
+	216	v(x208.xic2.xcore.tail)	voltage
+	217	v(x208.xic2.xcore.top)	voltage
+	218	v(x723.b5)	voltage
+	219	v(x723.b9)	voltage
+	220	v(x723.b20)	voltage
+	221	v(x723.b21)	voltage
+	222	v(x723.b23)	voltage
+	223	v(x723.b24)	voltage
+	224	v(x723.bd5)	voltage
+	225	v(x723.bias)	voltage
+	226	v(x723.c21)	voltage
+	227	v(x723.c22)	voltage
+	228	v(x723.cb2)	voltage
+	229	v(x723.drive)	voltage
+	230	v(x723.e2)	voltage
+	231	v(x723.e3)	voltage
+	232	v(x723.e6)	voltage
+	233	v(x723.e7)	voltage
+	234	v(x723.e8)	voltage
+	235	v(x723.e10)	voltage
+	236	v(x723.e13)	voltage
+	237	v(x723.e17)	voltage
+	238	v(x723.e21)	voltage
+	239	v(x723.e22)	voltage
+	240	v(x723.e23)	voltage
+	241	v(x723.e24)	voltage
+	242	v(x723.e25)	voltage
+	243	v(x723.jg)	voltage
+	244	v(x723.jout)	voltage
+	245	v(x723.lim)	voltage
+	246	v(x723.mid)	voltage
+	247	v(x723.r15t)	voltage
+	248	v(x723.tail)	voltage
+	249	v(x723.vz)	voltage
+	250	v(x723.z5)	voltage
+	251	v(x723.z6)	voltage
+	252	v(xc2.x)	voltage
+	253	v(xc2.z)	voltage
+	254	v(xc3.x)	voltage
+	255	v(xc3.z)	voltage
+	256	v(xc5.x)	voltage
+	257	v(xc5.z)	voltage
+	258	v(xc7.x)	voltage
+	259	v(xc7.z)	voltage
+	260	v(xc8.x)	voltage
+	261	v(xc8.z)	voltage
+	262	v(xc11.x)	voltage
+	263	v(xc11.z)	voltage
+	264	v(xc12.x)	voltage
+	265	v(xc12.z)	voltage
+	266	v(xc13.x)	voltage
+	267	v(xc13.z)	voltage
+	268	v(xc15.x)	voltage
+	269	v(xc15.z)	voltage
+	270	v(xc17.x)	voltage
+	271	v(xc17.z)	voltage
+	272	v(xc21.x)	voltage
+	273	v(xc21.z)	voltage
+	274	v(xc27.x)	voltage
+	275	v(xc27.z)	voltage
+	276	v(xc28.x)	voltage
+	277	v(xc28.z)	voltage
+	278	v(xc29.x)	voltage
+	279	v(xc29.z)	voltage
+	280	v(xc30.x)	voltage
+	281	v(xc30.z)	voltage
+	282	v(xc34.x)	voltage
+	283	v(xc34.z)	voltage
+	284	v(xc35.x)	voltage
+	285	v(xc35.z)	voltage
+	286	v(xoa1.d)	voltage
+	287	v(xoa1.do)	voltage
+	288	v(xoa3.d1)	voltage
+	289	v(xoa3.d2)	voltage
+	290	v(xoa3.drv)	voltage
+	291	v(xoa3.fb)	voltage
+	292	v(xoa3.gm)	voltage
+	293	v(xoa3.hi)	voltage
+	294	v(xoa3.lim)	voltage
+	295	v(xoa3.ln)	voltage
+	296	v(xoa3.lo)	voltage
+	297	v(xoa3.lp)	voltage
+	298	v(xoa3.m)	voltage
+	299	v(xoa3.ref)	voltage
+	300	v(xoa3.ref2)	voltage
+	301	v(xoa3.t)	voltage
+	302	v(xoa3b.d1)	voltage
+	303	v(xoa3b.d2)	voltage
+	304	v(xoa3b.drv)	voltage
+	305	v(xoa3b.fb)	voltage
+	306	v(xoa3b.gm)	voltage
+	307	v(xoa3b.hi)	voltage
+	308	v(xoa3b.lim)	voltage
+	309	v(xoa3b.ln)	voltage
+	310	v(xoa3b.lo)	voltage
+	311	v(xoa3b.lp)	voltage
+	312	v(xoa3b.m)	voltage
+	313	v(xoa3b.ref)	voltage
+	314	v(xoa3b.ref2)	voltage
+	315	v(xoa3b.t)	voltage
+	316	v(xoa4.d1)	voltage
+	317	v(xoa4.d2)	voltage
+	318	v(xoa4.drv)	voltage
+	319	v(xoa4.fb)	voltage
+	320	v(xoa4.gm)	voltage
+	321	v(xoa4.hi)	voltage
+	322	v(xoa4.lim)	voltage
+	323	v(xoa4.ln)	voltage
+	324	v(xoa4.lo)	voltage
+	325	v(xoa4.lp)	voltage
+	326	v(xoa4.m)	voltage
+	327	v(xoa4.ref)	voltage
+	328	v(xoa4.ref2)	voltage
+	329	v(xoa4.t)	voltage
+	330	v(xoa4b.d1)	voltage
+	331	v(xoa4b.d2)	voltage
+	332	v(xoa4b.drv)	voltage
+	333	v(xoa4b.fb)	voltage
+	334	v(xoa4b.gm)	voltage
+	335	v(xoa4b.hi)	voltage
+	336	v(xoa4b.lim)	voltage
+	337	v(xoa4b.ln)	voltage
+	338	v(xoa4b.lo)	voltage
+	339	v(xoa4b.lp)	voltage
+	340	v(xoa4b.m)	voltage
+	341	v(xoa4b.ref)	voltage
+	342	v(xoa4b.ref2)	voltage
+	343	v(xoa4b.t)	voltage
+	344	v(xoa5a.c1)	voltage
+	345	v(xoa5a.c2)	voltage
+	346	v(xoa5a.d)	voltage
+	347	v(xoa5a.do)	voltage
+	348	v(xoa5a.e)	voltage
+	349	v(xoa5a.x)	voltage
+	350	v(xoa5b.c1)	voltage
+	351	v(xoa5b.c2)	voltage
+	352	v(xoa5b.d)	voltage
+	353	v(xoa5b.do)	voltage
+	354	v(xoa5b.e)	voltage
+	355	v(xoa5b.x)	voltage
+	356	v(xoa6.b9)	voltage
+	357	v(xoa6.b11)	voltage
+	358	v(xoa6.b13)	voltage
+	359	v(xoa6.b19)	voltage
+	360	v(xoa6.b21)	voltage
+	361	v(xoa6.b22)	voltage
+	362	v(xoa6.bal)	voltage
+	363	v(xoa6.e1)	voltage
+	364	v(xoa6.e2)	voltage
+	365	v(xoa6.e5)	voltage
+	366	v(xoa6.e9)	voltage
+	367	v(xoa6.e14)	voltage
+	368	v(xoa6.e19)	voltage
+	369	v(xoa6.e21)	voltage
+	370	v(xoa6.ep)	voltage
+	371	v(xoa6.eref)	voltage
+	372	v(xoa6.esink)	voltage
+	373	v(xoa6.f7)	voltage
+	374	v(xoa6.ibias)	voltage
+	375	v(xoa6.tail)	voltage
+	376	v(xoa6.top)	voltage
+	377	v(xq3.b)	voltage
+	378	v(xq7.b)	voltage
+Values:
+0	1.600000000000000e+00
+	-2.368668412802679e-05
+	-1.621301211887639e-05
+	1.403328176537766e-07
+	-1.609345344451563e-03
+	-1.273753365654264e-02
+	-2.280976160967392e-06
+	-6.096744241079421e-01
+	-1.116689816888031e+01
+	1.137173847903788e+01
+	6.021758363038048e-01
+	-1.664259544791740e-04
+	5.418872567219515e+00
+	4.444551688972590e-04
+	8.833997792923893e-04
+	-1.716378890104045e-03
+	7.654566209012027e-07
+	7.654566209012027e-07
+	-1.776086341874399e-05
+	-1.776086341874399e-05
+	7.609311623893412e-07
+	7.609311623893412e-07
+	-5.054798269057414e-02
+	-5.054798269057414e-02
+	-1.560522509935305e+01
+	-1.560522509935305e+01
+	2.362150107115106e+01
+	2.362150107115106e+01
+	-1.928632946882278e-02
+	1.192094455580324e-02
+	1.047091586119927e+01
+	-1.672194074833578e-06
+	1.447378837182347e-08
+	7.157578626397160e+00
+	1.495330789259060e-18
+	-3.792452463180496e-14
+	-7.556804438929240e-18
+	-1.328484188434231e-06
+	-3.626799340530024e-03
+	0.000000000000000e+00
+	0.000000000000000e+00
+	3.842161246754559e-04
+	1.096779440893650e-07
+	4.023378808086163e+00
+	4.721125687652840e+00
+	2.009706693777518e+00
+	3.714249391717469e+00
+	3.932307034947418e-01
+	3.696740066636050e-01
+	-8.817445252659912e+00
+	-1.529050482030418e+01
+	2.501094086994363e-10
+	3.101356348615390e-08
+	1.864743283400281e-03
+	1.385483698947898e+00
+	1.452692952574834e+00
+	3.782734512798314e-03
+	3.323260251256726e-01
+	9.444693497391310e-04
+	2.287705434670079e+00
+	1.433842609475750e+01
+	2.905385902031001e+00
+	3.101356658662688e-01
+	3.323260190352108e-01
+	2.378876937875055e+01
+	-1.412660715681924e+01
+	-5.137678159911451e-01
+	2.135527513344492e+01
+	2.162519326257221e+01
+	-1.424084221624883e+01
+	-1.629894884067860e+01
+	-1.519283241712900e+01
+	-2.206388973285480e+00
+	-2.716931841279580e-11
+	-8.946256793975747e+00
+	-2.499776301489795e-04
+	-1.396735879517663e+01
+	-6.776782835238143e-01
+	5.394768886224800e-09
+	-3.788751828551803e-03
+	-1.611302002332913e-03
+	-1.714099638378178e-03
+	-1.532833709654721e+01
+	1.563120428235612e+01
+	9.179892753959935e+00
+	-5.024901833063755e-04
+	-3.517019460481199e-03
+	-7.270409020973913e-08
+	6.292951466089591e-10
+	2.295947785635199e+01
+	3.562120560230290e-03
+	1.160398773583914e-02
+	2.086869741957517e-05
+	2.087177281280049e-05
+	4.936084585724006e+00
+	5.374028339727532e+00
+	4.362779730254028e-03
+	7.159454504172656e+00
+	7.158908339964234e+00
+	1.043146035555829e-04
+	-1.379497874160763e-01
+	1.043177876970937e-04
+	3.697005711545996e-01
+	1.036471648586001e-03
+	2.821246548240230e-05
+	1.641925483282258e+00
+	-5.985524912466243e-13
+	5.985524912466243e-13
+	-1.527397884375494e-07
+	1.534142328438507e-07
+	8.931525979735243e+00
+	4.519139581738555e-01
+	1.498715261686920e+01
+	4.519156230421211e-01
+	-2.052380408095189e-04
+	1.609345344451563e-03
+	1.807122256985162e-12
+	1.351152616545394e-11
+	1.324724707769347e-11
+	-7.475155022426162e-10
+	-5.000799699528034e-11
+	-5.000080074746534e-11
+	-6.725253852561025e-10
+	1.311823733964040e-11
+	1.426845541321522e-11
+	1.895774474682484e-05
+	-5.002695548754264e-11
+	-4.998184225520304e-11
+	1.112609369163014e-12
+	1.351111558955329e-11
+	1.581131709998506e-11
+	3.777778318216657e-09
+	-5.000800152057416e-11
+	-5.000079622217153e-11
+	-1.507117623365199e-05
+	-4.811656136422028e-02
+	2.808886890571169e-11
+	5.054912313463313e-02
+	-1.005571208773833e-10
+	1.328383629837951e-06
+	1.273753365654264e-02
+	2.280976160967392e-06
+	-7.337072529000392e-06
+	1.882102235824894e-05
+	2.489624688978678e-01
+	-7.336188913829020e-06
+	-1.635436322268828e-05
+	6.292951466089591e-12
+	-7.270409020973913e-10
+	-1.501565154705606e+01
+	-2.339519546405171e+01
+	1.501774129467295e+01
+	2.378875973174970e+01
+	7.499904008709688e+00
+	-7.636959494252909e-08
+	7.670681714567973e-08
+	1.585716761556919e-01
+	6.039326980894506e-01
+	1.259371003509605e+00
+	-5.277833635685286e-01
+	-5.704797233589727e-07
+	5.704259393920578e+00
+	6.293744523113879e+00
+	6.293744523137831e+00
+	1.938617720562718e-05
+	4.282256687700789e-01
+	6.616903762228242e-01
+	-1.365251974192570e+01
+	-1.365913299114631e+01
+	-1.345417359953867e+00
+	6.614431423829045e-01
+	-3.307111054196623e-01
+	-6.614382452711005e-01
+	1.323380728031012e+00
+	-7.002103637943066e-05
+	-1.501402790202163e+01
+	-1.365251974202558e+01
+	-1.427440114601496e+01
+	-1.345417359788016e+00
+	-1.377451670508207e+01
+	-1.439778623411628e+01
+	-1.378161989934548e+01
+	-1.370032482178781e+01
+	-6.094188544362187e-01
+	-6.093621676824191e-01
+	-1.489274538069184e+01
+	-1.425280292920488e+01
+	-6.426200323672370e-01
+	-1.440872969997185e+01
+	-1.489482518535753e+01
+	-6.670729558463435e-01
+	-1.500269659694154e+01
+	-7.366077045398824e-01
+	-1.429822822844575e+01
+	1.436245876676804e+01
+	-1.216375680495564e+00
+	4.116609066178244e-02
+	-1.365913299124560e+01
+	-1.427908106718548e+01
+	6.614431419880669e-01
+	-1.377451671090275e+01
+	-1.439778623375463e+01
+	-1.378161990531957e+01
+	-1.370449598939237e+01
+	-6.094910997075351e-01
+	-6.094376914774893e-01
+	-1.489691866378764e+01
+	-1.425926278735773e+01
+	1.361792478332251e+00
+	-1.440872969932788e+01
+	-1.489482520246184e+01
+	1.329023603126552e+00
+	-1.500269659774220e+01
+	1.267091178701118e+00
+	-1.430239852361125e+01
+	1.436248503939186e+01
+	-1.216449563222578e+00
+	2.044609999509770e+00
+	7.867316394930326e+00
+	1.336370292307038e+00
+	6.551809801717390e+00
+	1.237495701194315e+00
+	5.275620114676709e-01
+	7.098112357541834e-01
+	7.238276870004785e+00
+	6.906793193825679e-01
+	6.112017571210551e+00
+	6.549337451030778e+00
+	2.292727394174418e+01
+	9.832121731487730e+00
+	2.360208498300011e+01
+	2.360869098113062e+01
+	6.672927837126245e+00
+	2.357813389300729e+01
+	2.358081722729473e+01
+	3.301196807131386e-02
+	3.316114244176368e-02
+	6.153749899196481e-01
+	5.852842051826227e-01
+	6.246921841709995e-01
+	1.086376063267494e-03
+	5.494678882280311e-02
+	2.485580933036262e-02
+	1.288303410914027e-14
+	1.294341380150696e+00
+	9.179892754426152e+00
+	6.942561846422940e+00
+	4.877368376521855e-02
+	6.500574853570892e+00
+	9.085858646830868e+00
+	5.727461473285516e+00
+	1.757033372174414e+01
+	2.381308905077940e+01
+	2.381314081540740e+01
+	4.367272946677048e-02
+	4.376565027342494e-02
+	7.158908343104178e+00
+	7.158908343247003e+00
+	1.501774135342119e+01
+	1.501774135609175e+01
+	5.957876236806214e-08
+	6.228707949418322e-08
+	-2.368668412116442e-05
+	-2.368668370894181e-05
+	-2.368668412758499e-05
+	-2.368668410082626e-05
+	7.499904009583211e+00
+	7.499904009623250e+00
+	-6.754640805017864e-10
+	-7.064225385211564e-10
+	3.101356658661440e-01
+	3.101356658634686e-01
+	3.842163526006284e-04
+	3.842164010940752e-04
+	1.137172549440439e+01
+	1.137172490398147e+01
+	-1.929267409190949e-02
+	-1.929296312001952e-02
+	2.378875061207857e+01
+	2.378874149228899e+01
+	2.135527408735590e+01
+	2.135527407688444e+01
+	1.563124457945148e+01
+	1.563128486248051e+01
+	-1.664252681434394e-04
+	-1.664252369463062e-04
+	-8.825555893141882e+00
+	-8.825555893141882e+00
+	1.467183181650541e+01
+	1.467179905530388e+01
+	-2.372405990313892e-05
+	-2.372405990313892e-05
+	1.807122147167405e-07
+	1.351774129467295e+01
+	-7.475155022426162e-07
+	-5.000000000000000e+01
+	-1.351565154705606e+01
+	5.000000000000000e+01
+	0.000000000000000e+00
+	1.044873808445423e-03
+	-7.507825773528029e+00
+	6.546417462734279e-01
+	1.467120526447339e+01
+	1.467115199798145e+01
+	3.941785907320830e-01
+	3.941785907320830e-01
+	-6.725253853582733e-05
+	1.351774129467295e+01
+	1.895774474682484e-02
+	-5.000000000000000e+01
+	-1.351565154705606e+01
+	5.000000000000000e+01
+	0.000000000000000e+00
+	1.044873808445423e-03
+	-7.507825773528029e+00
+	1.024019344747746e+00
+	1.467183181776799e+01
+	1.467179905452651e+01
+	3.844050135913667e-04
+	3.844050135913667e-04
+	1.112608731801880e-07
+	1.351774129467295e+01
+	3.777778318216657e-06
+	-5.000000000000000e+01
+	-1.351565154705606e+01
+	5.000000000000000e+01
+	0.000000000000000e+00
+	1.044873808445423e-03
+	-7.507825773528029e+00
+	6.546416055525784e-01
+	1.469349544379254e+01
+	1.464902813868036e+01
+	1.686588225148916e+01
+	1.686588225148916e+01
+	-1.507117623365176e+00
+	1.351774129467295e+01
+	5.054912313463313e+01
+	-5.000000000000000e+01
+	-1.351565154705606e+01
+	5.000000000000000e+01
+	0.000000000000000e+00
+	1.044873808445423e-03
+	-7.507825773528029e+00
+	9.757825058449981e-01
+	1.491860387026648e+01
+	1.491861024433981e+01
+	6.374187591460213e+00
+	6.374187591460213e+00
+	-1.399272476977527e-01
+	6.374187591460213e+00
+	1.491860367073266e+01
+	1.491860368250749e+01
+	1.177506094791170e-02
+	1.177506094791170e-02
+	-5.917201406860163e-01
+	1.177506094791170e-02
+	-1.396735879527544e+01
+	-1.458903460032577e+01
+	-6.776784382167307e-01
+	-1.408721954773141e+01
+	-1.471032185911129e+01
+	-1.409437675226854e+01
+	-1.401418379205598e+01
+	-6.110543206664394e-01
+	-6.109984882769571e-01
+	-1.520653705734423e+01
+	-1.456736285776860e+01
+	2.447491725479213e-02
+	-1.472121381009421e+01
+	-1.520731600433685e+01
+	-3.869321804918228e-03
+	-1.531537121882631e+01
+	-7.026563177676159e-02
+	-1.461186811003363e+01
+	1.497592020491007e+01
+	-1.218057243359467e+00
+	7.081322177882470e-01
+	-9.517427205452961e+00
+	6.857776912400743e+00

@@ -1,0 +1,58 @@
+* Board device models; explicit provenance, not foundry die fits.
+.include BC341.lib
+.include BC361.lib
+* BC263/BC261 closest available Philips BC179B PNP model, no inventing fitted data.
+.model B263 PNP(IS=336.7f XTI=3 EG=1.11 VAF=30.75 BF=271.9 ISE=2.821p NE=1.925 IKF=.2462 NK=.5416 XTB=1.5 BR=3.009 ISC=1.753n NC=2.075 IKR=8.143 RC=1.803 CJC=11p MJC=.2223 VJC=.5 FC=.5 CJE=33p MJE=.3333 VJE=.5 TR=10n TF=846p ITF=1.546 XTF=18.27 VTF=10)
+.model B261 PNP(IS=336.7f XTI=3 EG=1.11 VAF=30.75 BF=271.9 ISE=2.821p NE=1.925 IKF=.2462 BR=3.009 RC=1.803 CJC=11p CJE=33p TF=846p TR=10n)
+.model D4148 D(IS=2.52n N=1.73 RS=.568 CJO=4p TT=4n BV=100 IBV=.1u)
+* 1N4383 rectifier surrogate: generic silicon rectifier parameters, original type not fitted.
+.model DRECT D(IS=10n N=1.8 RS=.12 CJO=20p TT=2u BV=100 IBV=10u)
+.model LEDRED D(IS=1e-20 N=1.8 RS=10 CJO=20p)
+* KE4858 crosses to PN4858-18 (NSC); representative 2N4858 within published VGSoff/IDSS limits.
+.model F4858 NJF(VTO=-2.1 BETA=.005 LAMBDA=.005 RD=12 RS=12 CGS=7p CGD=3p PB=.8 IS=1p)
+* Selected open-base PNP used in reverse C-E avalanche: explicit B-E breakdown branch.
+.subckt AVALANCHE C E params: BVSEL=6.8
+QAV C B E B263
+DREV E B DBE
+.model DBE D(IS=1e-15 N=1.1 BV={BVSEL} IBV=1m RS=8 CJO=10p)
+.ends
+* RC4558 datasheet-constrained engineering macro: real bipolar input pair,
+* dominant compensation pole, output internal rail/current tracking. NOT vendor model.
+.subckt RC4558_C P N VP VN Y
+Q1 C1 P E Q4558
+Q2 C2 N E Q4558
+R1 VP C1 10k
+R2 VP C2 10k
+ITAIL E VN 20u
+BGM 0 X I={max(-348.5u,min(348.5u,.001*(v(C2)-v(C1))))}
+RDOM X 0 1G
+CDOM X 0 205p
+BCL X 0 I={.01*(max(0,v(X)-(v(VP)-1.7))+min(0,v(X)-(v(VN)+1.7)))}
+BDRV D 0 V={max(v(VN)+1.7,min(v(VP)-1.7,v(X)))}
+VSENSE D DO 0
+RO DO Y 75
+* Output load is reflected into the supplies, not sourced from the audio ground.
+BPOS VP 0 I={max(0,i(VSENSE))}
+BNEG 0 VN I={max(0,-i(VSENSE))}
+IQ VP VN 1.0m
+.model Q4558 NPN(IS=1f BF=100 VAF=100 CJE=2p CJC=1p TF=.5n)
+.ends
+* LM301 board amplifier derived from earlier seven-terminal candidate.
+* Separate from 208 LM301 so output drive/timing can be calibrated independently.
+.subckt LM301_BOARD P N VP VN Y C1 C8 params: STAGE=4
+IBP P VN 250n
+IBN N VN 250n
+RIN P N 2meg
+CIN P N 3p
+BGM 0 C1 I={max(-15u/STAGE,min(15u/STAGE,188.5u/STAGE*(v(P)-v(N))))}
+RDOM C1 0 1.061G
+CDOM C1 0 2p
+RREF C8 0 1
+BCL C1 0 I={.001*(max(0,v(C1)-(v(VP)-2)/STAGE)+min(0,v(C1)-(v(VN)+2)/STAGE))}
+BDRV D 0 V={max(v(VN)+2,min(v(VP)-2,STAGE*v(C1)))}
+VSENSE D DO 0
+RO DO Y 75
+BPOS VP 0 I={max(0,i(VSENSE))}
+BNEG 0 VN I={max(0,-i(VSENSE))}
+IQ VP VN 1.8m
+.ends

@@ -1,0 +1,31 @@
+* dbx model 200, drawing 110057 rev 07, 4-22-1975, fig.11
+* https://gyraf.dk/schematics/Dbx202.pdf (page 1 lower half)
+* Selected R1 R2 R10 R11 R13 not specified; defaults are bench starting values.
+* Matched Q4/Q5 and Q7/Q8, AREA=1. Substitute semiconductor models supplied externally.
+* Pin order IN OUT PC PO NC NO VP VN GND.
+.subckt DBX200 IN OUT PC PO NC NO VP VN GND params: RS1=40000 RS2=2200 RS10=1e12 RS11=1e12 RS13=2200
+R1 VP JD {RS1}
+R10 VP JD {RS10}
+R3 VP NB2 2.2k
+R4 VP NE2 390
+C1 JD NCOMP 560p
+R5 NCOMP NE2 220
+J3 JD IN GND J200
+Q1 NB2 JD DE D200N
+D1 DE GND D200D
+Q2 U NB2 NE2 D200P
+Q4 IN PC U D200P
+Q5 OUT PB U D200P
+Q6 U B L D200N
+R6 U B 390
+R7 B L 1k
+R8 L VN 4.7k
+Q7 IN NB L D200N
+Q8 OUT NO L D200N
+R9 NC NB 22
+R2 NB GND {RS2}
+R12 PO PB 22
+R13 PB GND {RS13}
+R11 NO VN {RS11}
+.ends DBX200
+

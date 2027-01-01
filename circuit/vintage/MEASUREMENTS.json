@@ -1,0 +1,190 @@
+{
+  "detector_steps": [
+    {
+      "profile": "tantalum",
+      "step_dB": 10.0,
+      "base_dB": -20.0,
+      "hz": 1000.0,
+      "mean_low": 0.08324208511889539,
+      "mean_high": 0.027174093586989505,
+      "detector_delta_dB": 9.344665255317647,
+      "attack_ms": 14.953311789188101,
+      "release_dB_per_s": 86.67473002142894,
+      "end": 0.52,
+      "last_20ms": 0.0851399549025246,
+      "prestep_drift_mV": 0.5323877356078199
+    },
+    {
+      "profile": "tantalum",
+      "step_dB": 20.0,
+      "base_dB": -20.0,
+      "hz": 1000.0,
+      "mean_low": 0.08324208511889539,
+      "mean_high": -0.03234470464877009,
+      "detector_delta_dB": 19.26446496127758,
+      "attack_ms": 6.456052504500834,
+      "release_dB_per_s": 113.15301667402625,
+      "end": 0.52,
+      "last_20ms": 0.08483779623002134,
+      "prestep_drift_mV": 0.5323877356078199
+    },
+    {
+      "profile": "tantalum",
+      "step_dB": 30.0,
+      "base_dB": -20.0,
+      "hz": 1000.0,
+      "mean_low": 0.08324208511889539,
+      "mean_high": -0.09196092673331639,
+      "detector_delta_dB": 29.200501975368628,
+      "attack_ms": 2.8395263504226858,
+      "release_dB_per_s": 121.58370301940141,
+      "end": 0.52,
+      "last_20ms": 0.08219104350270931,
+      "prestep_drift_mV": 0.5323877356078199
+    }
+  ],
+  "ideal_20dB": {
+    "profile": "ideal",
+    "step_dB": 20.0,
+    "base_dB": -20.0,
+    "hz": 1000.0,
+    "mean_low": 0.08322203218444377,
+    "mean_high": -0.03239176352771244,
+    "detector_delta_dB": 19.268965952026036,
+    "attack_ms": 6.422316076191578,
+    "release_dB_per_s": 112.76138977707821,
+    "end": 0.52,
+    "last_20ms": 0.0848419939445268,
+    "prestep_drift_mV": 0.5355257591833779
+  },
+  "native_8820_sample_runs": [
+    {
+      "rate": 44100,
+      "samples": 8820,
+      "input_pk": 0.01,
+      "failures": 0,
+      "fallbacks": 0,
+      "refinements": 6,
+      "RMS": 0.00687659,
+      "tail_RMS": 0.00687637,
+      "mean_GR_dB": 0,
+      "ratio": 1,
+      "threshold_Vrms": 1.228,
+      "makeup_dB": 0,
+      "runtime_ms": 1016.01,
+      "realtime_factor": 5.08007
+    },
+    {
+      "rate": 44100,
+      "samples": 8820,
+      "input_pk": 0.1259,
+      "failures": 0,
+      "fallbacks": 0,
+      "refinements": 1,
+      "RMS": 0.0864916,
+      "tail_RMS": 0.0864889,
+      "mean_GR_dB": 0,
+      "ratio": 1,
+      "threshold_Vrms": 0.2,
+      "makeup_dB": 0,
+      "runtime_ms": 990.726,
+      "realtime_factor": 4.95363
+    },
+    {
+      "rate": 44100,
+      "samples": 8820,
+      "input_pk": 0.1259,
+      "failures": 0,
+      "fallbacks": 0,
+      "refinements": 1,
+      "RMS": 0.0265976,
+      "tail_RMS": 0.0224874,
+      "mean_GR_dB": 11.5989,
+      "ratio": 4,
+      "threshold_Vrms": 0.2,
+      "makeup_dB": 0,
+      "runtime_ms": 1117,
+      "realtime_factor": 5.58499
+    },
+    {
+      "rate": 44100,
+      "samples": 8820,
+      "input_pk": 0.5,
+      "failures": 0,
+      "fallbacks": 0,
+      "refinements": 1,
+      "RMS": 0.34337,
+      "tail_RMS": 0.34336,
+      "mean_GR_dB": 0,
+      "ratio": 1,
+      "threshold_Vrms": 0.2,
+      "makeup_dB": 0,
+      "runtime_ms": 3003.13,
+      "realtime_factor": 15.0157
+    },
+    {
+      "rate": 44100,
+      "samples": 8820,
+      "input_pk": 0.5,
+      "failures": 0,
+      "fallbacks": 0,
+      "refinements": 1,
+      "RMS": 0.0405927,
+      "tail_RMS": 0.032308,
+      "mean_GR_dB": 20.4608,
+      "ratio": 4,
+      "threshold_Vrms": 0.2,
+      "makeup_dB": 0,
+      "runtime_ms": 1272.3,
+      "realtime_factor": 6.36151
+    }
+  ],
+  "native_512_sample_runs_after_cap_charge_models": [
+    {
+      "peak": 0.01,
+      "ratio": 1,
+      "threshold_Vrms": 1.228,
+      "time_ms": 276.086,
+      "failures": 0
+    },
+    {
+      "peak": 0.1259,
+      "ratio": 4,
+      "threshold_Vrms": 0.2,
+      "time_ms": 71.9205,
+      "failures": 0
+    },
+    {
+      "peak": 0.5,
+      "ratio": 4,
+      "threshold_Vrms": 0.2,
+      "time_ms": 80.1132,
+      "failures": 0
+    }
+  ],
+  "pipeline_offline": {
+    "sample_rate": 44100,
+    "block": 512,
+    "blocks": 8,
+    "output_rms": 0.0315753,
+    "failures": 0,
+    "resistor_noise_enabled": true
+  },
+  "native_makeup_6dB_loaded_pot": {
+    "rate": 44100,
+    "samples": 8820,
+    "input_pk": 0.1259,
+    "failures": 0,
+    "fallbacks": 0,
+    "refinements": 1,
+    "RMS": 0.17257,
+    "tail_RMS": 0.172565,
+    "mean_GR_dB": 0,
+    "ratio": 1,
+    "threshold_Vrms": 0.2,
+    "makeup_dB": 6,
+    "runtime_ms": 2752.74,
+    "realtime_factor": 13.7637,
+    "gain_vs_0dB": 5.9998468433368135
+  }
+}

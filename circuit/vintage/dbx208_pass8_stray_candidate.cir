@@ -1,0 +1,46 @@
+* dbx208 RMS module, user-supplied drawing. 209 application surrogate.
+* CA3083 values: Intersil MM9710, rev 1997-03-13.
+.model CA3083 NPN(IS=10f XTI=3 EG=1.11 VAF=100 VAR=100 BF=112.8 ISE=99.086f NE=1.41
++ IKF=.1209 XTB=0 BR=16 ISC=116.12f NC=1.7 IKR=.0298 RC=10 CJC=.99171p
++ MJC=.333 VJC=.75 FC=.5 CJE=1.02p MJE=.333 VJE=.75 TR=10n TF=.27561n
++ ITF=.375 XTF=91.95 VTF=8.9 RE=0 RB=0)
+* LM301 transistor-level engineering candidate, published onsemi representative topology.
+.include lm301_die_pass5.lib
+.subckt LM301 P N Y VP VN C1 C8
+XCORE P N Y VP VN C1 C8 LM301_DIE
+.ends LM301
+* Inputs: current, output, averaging capacitor, trim, symmetry (PAD4), supply, ground.
+.subckt DBX208 IN OUT CAP TRIM SYM VP VN GND params: SUBIS=10f SUBCJ=2p CLOG_STRAY=8p
+Q14 IN IN DLOG CA3083
+Q15 DLOG DLOG LOG CA3083
+Q13 LOG LOG IN CA3083
+Q11 CAP CAP LOG CA3083
+Q12 CAP CAP LOG2 CA3083
+QOUT OUT OUT CAP D208Q
+* Manufacturer confirms collector-substrate isolation diode on each transistor.
+* Junction capacitance and leakage are unmeasured; sensitivity parameters, not extracted data.
+DISO14 SUB IN DISOCA
+DISO15 SUB DLOG DISOCA
+DISO13 SUB LOG DISOCA
+DISO11 SUB CAP DISOCA
+DISO12 SUB CAP DISOCA
+.model DISOCA D(IS={SUBIS} CJO={SUBCJ} VJ=.75 M=.33 BV=60 IBV=100u)
+XIC1 GND IN LOG VP VN COMP1 COMP8 LM301
+XIC2 REF SYM LOG2 VP VN COMP2 COMP28 LM301
+R1 TRIM GND 4.7k
+R2 IN TRIM 22meg
+R3 CF GND 100k
+R4 LOG2 CF 100k
+R5 LOG2 SYM 6.04k
+R6 REF GND 1k
+R7 LOG SYM 3.02k
+R8 SUB VN 22meg
+C1 COMP1 COMP8 15p
+C2 CF IN 10p
+C3 IN COMP1 150p
+C4 COMP2 COMP28 15p
+C5 SUB GND 1n
+* Effective interconnect capacitance sensitivity; physically unmeasured.
+CLOGPAR IN LOG {CLOG_STRAY}
+.ends DBX208
+

@@ -1,8 +1,19 @@
 #pragma once
 
+// This branch selects the original dbx 200/208 circuit by default.
+#ifndef MKII_LEGACY_RUNTIME
+#define MKII_VINTAGE 1
+#endif
+
+#ifdef MKII_VINTAGE
+#include "vintage/Circuit_pass3.hpp"
+#else
 #include "Circuit.hpp"
+#endif
 #include "Api.hpp"
+#ifndef MKII_VINTAGE
 #include "OutputResponse.hpp"
+#endif
 
 #include <array>
 #include <atomic>
@@ -21,6 +32,10 @@
 #endif
 
 namespace mkii::native {
+#ifdef MKII_VINTAGE
+// Native physical output response, with no legacy digital EQ correction.
+struct OutputResponse { void prepare(double) {} double process(double v) {return v;} };
+#endif
 
 // Each channel owns its circuit state and a single-producer, single-consumer ring.
 // The callback submits and reads samples without locking or waiting in live mode.
@@ -44,6 +59,9 @@ public:
             auto& v=voices[i];
             if (!v.solver.prepare(rate) || !v.prepareWake()) return false;
             v.outputResponse.prepare(rate);
+#ifdef MKII_VINTAGE
+            v.solver.enableResistorNoise(160208u+unsigned(i));
+#endif
             v.written.store(0,std::memory_order_relaxed);
             v.completed.store(0,std::memory_order_relaxed);
             v.failed.store(0,std::memory_order_relaxed);
@@ -219,6 +237,7 @@ private:
             // Exercise the nonlinear path, then settle at zero gain reduction.
             const double rate=sampleRate;
             constexpr double threshold=0.2, ratio=4, makeup=0;
+#ifndef MKII_VINTAGE
             double amplitude=0.05;
             for(int i=0;i<int(rate*0.35);++i) {
                 if(written.load(std::memory_order_relaxed)==stopSignal)return;
@@ -235,6 +254,7 @@ private:
             // quiescent circuit state for deterministic first-sample parity.
             if(!solver.prepare(rate)) {ready.store(-1,std::memory_order_release);return;}
             outputResponse.prepare(rate);
+#endif
             for(int i=0;i<512;++i) outputResponse.process(solver.step(0,threshold,ratio,makeup));
             if(solver.failures()!=0) {ready.store(-1,std::memory_order_release);return;}
             ready.store(1,std::memory_order_release);
@@ -280,3 +300,4 @@ private:
     MeterReadings meters;
 };
 }
+
