@@ -103,7 +103,7 @@ def expand(lines, prefix="", mapping=None, parent=None):
             # same orientation and state equation in SPICE and native BDF2.
             expr=args[2][2:].strip("'")
             if expr=="cm*(v(x,b)+v(x,b)^2*(a2+a3*v(x,b))/(1+v(x,b)^2/vb2))":
-                # Exact SSL V19 bounded tantalum charge, represented directly in MNA.
+                # Bounded SSL V19 tantalum / ceramic charge, represented directly in MNA.
                 value=(env["cm"],env["a2"],env["a3"],env["vb2"])
             else:
                 assert expr.endswith("*(v(x,b)+a2*v(x,b)^2+a3*v(x,b)^3)"),expr
@@ -212,8 +212,14 @@ def bias(name):
         # The new series loss and absorption nodes are initialized from the
         # previous cap's dielectric potential (zero loss/DA current). Never
         # silently initialize unrelated missing nodes.
-        m=re.fullmatch(r"(xc(?:12|21|35))\.(s|d[123])",name)
-        if m:return op[f"v({m[1]}.x)"]
+        m=re.fullmatch(r"(xc(?:9|10|11|12|14|15|19|20|21|22|23|24|25|26|27|28|32|33|35))\.(x|s|d[123])",name)
+        if m:
+            dielectric = f"v({m[1]}.x)"
+            if dielectric in op:return op[dielectric]
+            terminals = dict(xc9="p35",xc10="f35",xc19="p34",xc20="f34",
+                             xc14="vcout",xc22="oa6c22",xc23="oa6p",xc24="oa6vn",
+                             xc25="oa6n",xc26="oa6c1",xc32="outminus",xc33="compamp")
+            return op[f"v({terminals[m[1]]})"]
         raise KeyError(key)
     branch = spice_name(name)
     return op.get(f"i({branch})",op.get("i(a$poly$"+branch+")",0.))

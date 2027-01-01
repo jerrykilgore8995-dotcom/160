@@ -15,6 +15,7 @@ prior results, and MEASUREMENTS.json for tests of this port.
   C15 = 22uF tantalum. Initial C15 sensitivity profile: 21.89uF main, 0.11uF
   absorption, 1.818M absorption resistance, 1 ohm ESR, 1G leakage. These are
   provisional part parameters; not an extracted vintage capacitor model.
+  The current C15 uses the SSL V19 tantalum network described below.
 - Threshold, ratio and makeup drive the actual board potentiometer segments.
   Factory trim and logarithmic VCA/RMS laws give the initial mapping. Makeup
   accounts for pot Thevenin loading. There is no attack/release envelope LUT.
@@ -31,8 +32,9 @@ prior results, and MEASUREMENTS.json for tests of this port.
   replace the LM723 and startup/mute circuit. Reference board bias comes from
   the prior pass-9 physical mains simulation; it is a numerical initialization,
   not a newly measured operating point. The meter's electrical load remains.
-- The flattened native circuit has 578 unknowns, 98 BJTs, 40 diodes, 12 JFETs,
-  220 resistors and 54 capacitors (including macro subcircuit elements).
+- The initial flattened native circuit had 578 unknowns; the expanded passive
+  circuit has 638 unknowns, 98 BJTs, 40 diodes, 12 JFETs, 292 resistors and
+  102 capacitors (including macro subcircuit elements).
   RC4558 and TL082 remain engineering macro-models. Some Gummel-Poon parameters
   are not stamped by the native solver; generator reports them.
 
@@ -69,6 +71,7 @@ g++ -std=c++20 -O3 -DMKII_USE_UMFPACK -I staging/generated mkii/native/vintage/p
 staging/probe 44100 8820 .1259 4 .2 0
 g++ -std=c++20 -O2 -pthread -DMKII_USE_UMFPACK -I staging/generated mkii/native/vintage/pipeline_probe.cpp -lumfpack -o staging/pipeline
 staging/pipeline
+(cd circuit/vintage && python3 passive_expansion_validation.py)
 (cd circuit/vintage && python3 rms_pass9_timing.py 20 -20)
 ```
 
@@ -124,3 +127,74 @@ comes from `tests/primary_passive_reference.py`.
 The SSL profiles themselves are representative family estimates rather than
 manufacturer-extracted vintage tantalum curves. See the source notes for
 provenance.
+
+
+## Expanded passive treatment — board-level ceramic, WIMA and tantalum
+
+The physical parts are now directly connected in the SPICE circuit and native
+MNA deck; there are no output-only coloration filters. Existing module-internal
+200/208 components are not changed, nor are values for unspecified C13, C17,
+C18 and C34. The preceding audio-cap tests are retained as historical baseline.
+
+| Board positions | Nominal | Model |
+|---|---:|---|
+| C9, C10, C19, C20, C24, C32 | 1nF | SSL V19 WIMA MKP2 |
+| C11, C12 | 330nF | SSL V19 WIMA MKP2 |
+| C15, C27, C28, C35 | 22uF | SSL V19 tantalum |
+| C21 | 4.7uF | SSL V19 tantalum |
+| C14 | 22pF | N750 disc ceramic |
+| C25, C26 | 10pF | N750 disc ceramic |
+| C22 | 150pF | Y5P disc ceramic |
+| C23, C33 | 100pF | Y5P disc ceramic |
+
+C24/C33 are included because their board-level nominal values match the
+requested dielectric substitutions. C15 positive terminal is ground; C27
+positive terminal BOOTP; C28 positive terminal EN. The exact SSL V19 Ta
+bounded charge, reverse leakage, calibrated dispersive loss and three long
+DA states are retained; 22uF ESR is 0.370909 ohm. The 909k timing resistor
+and all factory network connections are unchanged.
+
+The SSL source left small compensation ceramics ideal, so new explicit
+ceramic profiles use published representative Vishay D series disc limits
+(https://www.vishay.com/docs/28549/dseries.pdf). N750 is chosen for 10/22pF
+rather than C0G/NP0, with nominal 27C reference, -750ppm/C and class-I
+1MHz loss formula. Y5P is chosen for 100/150pF with 10Gohm leakage and a
+Debye RC branch normalized to nominal C at 1kHz and approximately 2.5%
+dissipation factor at that frequency. Y5P bounded differential-capacitance
+law (0.10 asymptotic C reduction, 50V characteristic voltage) and 1-ohm
+high-frequency ESR are explicitly sensitivity estimates, not vintage
+specimen measurements. No hysteresis fit or temperature sweep is claimed.
+The solver uses the same charge derivative and circuit states as SPICE.
+
+Independent complex impedance validation: 2048 points across 26 DC bias
+conditions, including 20Hz–1MHz for ceramic capacitors and reverse-biased
+tantalum. Maximum deviation from the corresponding analytic physical
+network is below 0.000001%; leakage checks and full deck parsing passed.
+These verify implementation, not the exact historic dielectric specimens.
+
+Isolated original 208 detector, 1kHz, 22uF SSL tantalum C15:
+
+| Input step | 63% attack | Central release slope |
+|---|---:|---:|
+| 10dB | 15.1655ms | 85.2372dB/s |
+| 20dB | 6.5922ms | 111.3327dB/s |
+| 30dB | 2.9366ms | 119.3881dB/s |
+
+The 20dB step still differs from nominal 5ms; these isolated detector
+measurements are not a full compressor timing parity test. The new
+default timing fixture selects SSL tantalum; TIMING_PROFILE=tantalum
+recreates the legacy C15 comparison, TIMING_PROFILE=ideal the ideal C15.
+
+Measurements are in PASSIVE_EXPANSION_VALIDATION.json. All new network
+parameters and node seeds are deterministic and shared between SPICE and
+the native compiler. This remains an offline engineering build rather
+than validated real-time hardware parity.
+
+Seven native audio renders at 44.1kHz (20Hz through 10kHz, +4/+18dBu,
+unity or 4:1) completed with zero failed solves. 1kHz/+4dBu no compression
+THD 0.002865%; under 4:1 at 11.68dB indicated GR, THD 0.044606%.
+1kHz/+18dBu unity THD 0.009146%. The 10kHz unity gain is -1.5985dB;
+no hardware or paired SPICE high-frequency equivalence claimed. The
+actual MKII offline pipeline with resistor noise also passed with zero
+failed solves. The native circuit remains too slow for the real-time
+buffer deadline. Parallel-render wall times are not a CPU benchmark.

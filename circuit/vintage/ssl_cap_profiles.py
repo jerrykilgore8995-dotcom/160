@@ -65,9 +65,33 @@ RDA3 X D3 {100/(C*.00025)}
 CDA3 D3 B {C*.00025}
 .ends CAP_SSL_MKP
 
+* Period-appropriate ceramic discs. Vishay D-series data: N750 for
+* 6.8-330pF, Y5P for 100pF-10nF. Neither profile is C0G/NP0.
+* N750 class-I dissipation at 1MHz from Q=400+20*C(pF) for C<30pF;
+* nominal temperature 27C, leakage per 10Gohm minimum spec.
+.subckt CAP_DISC_N750 A B params: C=22p TEMP_C=27
+RESR A X {1/(6283185.307179586*C*(400+20*C/1e-12))}
+CMAIN X B {C*(1-.00075*(TEMP_C-27))}
+RLEAK X B 10g
+.ends CAP_DISC_N750
+
+* Class-II Y5P representative upper-loss model (Df=2.5% at 1kHz).
+* One Debye relaxation branch; 1 ohm high-frequency ESR is an estimate.
+* Symmetric, bounded voltage dependence is a sensitivity assumption, not
+* extracted from the vintage specimen: beta=.10, characteristic voltage=50V.
+* C at zero bias is nominal at 1kHz, with strictly positive differential C.
+.subckt CAP_DISC_Y5P A B params: C=100p A2=0 A3=-.00004 VB2=2500
+.param CM={.975*C}
+RESR A X 1
+CMAIN X B Q='CM*(v(X,B)+v(X,B)^2*(A2+A3*v(X,B))/(1+v(X,B)^2/VB2))'
+RLEAK X B 10g
+RDA1 X D1 {.00015915494309189535/(C*.05)}
+CDA1 D1 B {C*.05}
+.ends CAP_DISC_Y5P
+
 * Scale SSL 6.8uF tantalum parameters to the MKII nominal capacitances.
 """
-    for name,cn in [('C21',4.7e-6),('C35',22e-6)]:
+    for name,cn in [('C21',4.7e-6),('C35',22e-6),('C15',22e-6),('C27',22e-6),('C28',22e-6)]:
         cm,esr,rl=ta_parameters(cn)
         s+=f'.param {name}CM={cm:.17g} {name}ESR={esr:.17g} {name}RL={rl:.17g}\n'
     return s

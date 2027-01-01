@@ -3,8 +3,10 @@ Carrier-cycle averaging and 63% attack/central release regression."""
 from pathlib import Path
 from ngspice_runner import Spice
 import numpy as np,sys,json,os
-profile=os.environ.get("TIMING_PROFILE","tantalum")
+profile=os.environ.get("TIMING_PROFILE","ssl_tantalum")
 cap="XC15 0 CAP CAP_PHYS C=21.89u ESR=1 RLEAK=1g CDA=.11u RDA=1.818181818meg" if profile=="tantalum" else "C15 CAP 0 22u"
+if profile=="ssl_tantalum":cap="XC15 0 CAP CAP_SSL_TA CM={C15CM} ESR={C15ESR} RL={C15RL}"
+assert profile in {"ssl_tantalum","tantalum","ideal"}
 step=float(sys.argv[1]);base=float(sys.argv[2]) if len(sys.argv)>2 else -20
 module=sys.argv[3] if len(sys.argv)>3 else 'dbx208_pass8_stray_candidate.cir'
 f=float(sys.argv[4]) if len(sys.argv)>4 else 1000.;a=.55*10**(base/20)*np.sqrt(2);b=a*10**(step/20);t0=.10;t1=.20;end=.52
@@ -14,6 +16,7 @@ p.write_text(f'''208 detector timing - component equations
 .include models.lib
 .include period_board_models.lib
 .include passives.lib
+.include ssl_passives.inc
 VP VP 0 15
 VN VN 0 -15
 VCAR CAR 0 DC 1 SIN(0 1 {f} 0 0 90)
