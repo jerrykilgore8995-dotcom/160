@@ -85,7 +85,11 @@ public:
         if(threshold!=lastThreshold){
             lastThreshold=threshold;thresholdLevel=-.012299-.006*20*std::log10(std::max(1e-6,threshold)/1.228);
         }
-        if(ratio!=lastRatio){lastRatio=ratio;ratioSlope=165.*std::clamp(1-1/std::max(1.,ratio),0.,1.);}
+        // Reproject the calibrated physical ratio control into the reduced
+        // detector's 5.974 mV/dB log state and 0.996 VCA gain law.
+        // C15 remains the accepted original 22uF; no timing constants change.
+        constexpr double calibratedRatioSlope=168.0503583678346;
+        if(ratio!=lastRatio){lastRatio=ratio;ratioSlope=calibratedRatioSlope*std::clamp(1-1/std::max(1.,ratio),0.,1.);}
         if(makeup!=lastMakeup){lastMakeup=makeup;makeupGain=std::pow(10.,makeup/20.);}
         double x=pre.step(std::clamp(input,-4.,4.));
         double side=detect.step(input)*mkii::fullScalePeakVolts;
