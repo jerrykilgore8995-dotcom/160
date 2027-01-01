@@ -160,11 +160,12 @@ read(source, True)
 expand(top)
 used = {ctrl for k,_,_,d in devices if k in "fh" for ctrl in d[0]}
 used |= {term for k,_,_,d in devices if k=="b" for term in d[1] if term.split(".")[-1].startswith("v") and any(r[1]==term and r[0]=="v" for r in devices)}
+rail_sources = {"vregp":1,"vregn":2,"vraw_p":3,"vraw_n":4}
 known = {"0": (0,0)}
 known_codes = dict(vinp=2,vinm=1,vsec1=5,vsec2=6)
 nodes, branches = [], []
 for kind,name,pins,data in devices:
-    if kind == "v" and pins[1] == "0" and name not in used:
+    if kind == "v" and pins[1] == "0" and name not in used and name not in rail_sources:
         known[pins[0]] = (known_codes.get(name,0),data)
     elif kind in "veh" or (kind=="b" and data[0]=="v"):
         branches.append(name)
@@ -242,14 +243,33 @@ types = {"d":{"d"},"q":{"npn","pnp"},"j":{"njf","pjf"}}
 groups = defaultdict(list)
 behaviors=[]
 unsupported=defaultdict(set)
+# IEC 60195 noise index in dB relative to 1 uV/V per decade.
+# Tolerance labels in the original 160 factory assembly BOM are material proxies,
+# NOT measured noise indices. Values are documented sensitivity assumptions.
+precision = {"r14","r15","r18","r19","r21","r22","r23","r24","r30","r31","r35","r38","r48","r49","r50","r58","r69","r71","r72","r79","r83","r84","r92"}
+pots = {"r27a","r27b","r34a","r34b","r40a","r40b","r43","r51a","r51b","r56a","r56b","r59a","r59b","r62a","r62b","r63a","r63b","r70a","r70b","r80a","r80b"}
+def noise_profile(name, resistance):
+    # Outside the modeled hardware, and unpopulated selection placeholders.
+    if name in {"rsp","rsm","rload"} or resistance>=1e12:
+        return 0.,False
+    if name in pots: return 1e-6*10**(-15/20),True
+    if name in precision: return 1e-6*10**(-35/20),True
+    if name.startswith(("x200.r","x208.r")) and "." not in name.split(".",1)[1]:
+        return 1e-6*10**(-25/20),True
+    if re.fullmatch(r"r\d+[a-z]*",name): return 1e-6*10**(-20/20),True
+    # Die equivalent resistances and capacitor loss/DA/leakage have Johnson
+    # noise, but do not pretend they are discrete carbon-film resistors.
+    return 0.,True
+
 for kind,name,pins,data in devices:
     a,b = map(ix,pins[:2])
     def add(list_name,values):
         cpp.append("    c."+list_name+".push_back({"+values+"}); // "+name)
-    if kind=="v" and name not in used and pins[1]=="0":
+    if kind=="v" and name not in used and pins[1]=="0" and name not in rail_sources:
         continue
     if kind=="r":
-        add("resistors",f"{a}, {b}, {fmt(1/data)}, {dict(r70a=1,r70b=2,r40a=3,r40b=4,r80a=5,r80b=6).get(name,0)}")
+        ni,thermal=noise_profile(name,data)
+        add("resistors",f"{a}, {b}, {fmt(1/data)}, {dict(r70a=1,r70b=2,r40a=3,r40b=4,r80a=5,r80b=6).get(name,0)}, {fmt(ni)}, {str(thermal).lower()}")
     elif kind in "ci":
         if kind=="c":
             c,alpha,beta,vb2=data if isinstance(data,tuple) else (data,0.,0.,0.)
@@ -257,7 +277,7 @@ for kind,name,pins,data in devices:
         else:
             add("currents",f"{a}, {b}, {fmt(data)}")
     elif kind=="v":
-        add("sources",f"{a}, {b}, {ix(name)}, {fmt(data)}")
+        add("sources",f"{a}, {b}, {ix(name)}, {fmt(data)}, {rail_sources.get(name,0)}")
     elif kind=="b":
         typ,deps,expr=data
         ci=len(behaviors)

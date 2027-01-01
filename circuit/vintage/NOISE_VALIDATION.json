@@ -1,0 +1,125 @@
+{
+  "gain_1k_dB": -0.24616103899974895,
+  "linearized_PSD_source_counts": {
+    "johnson": 562,
+    "excess": 101,
+    "junction_channel": 370,
+    "regulated_psu": 2
+  },
+  "linearized_band_output_uV_rms": {
+    "johnson": 21.622577312636267,
+    "excess": 0.058386636190357416,
+    "junction_channel": 80.22630247230992,
+    "regulated_psu": 0.10592244050700698
+  },
+  "linearized_band_EIN_dBu": -79.14898465028293,
+  "johnson_only_EIN_dBu": -90.84172383862806,
+  "factory_typical_EIN_dBm": -78,
+  "linearized_output_uV_rms_excludes_deterministic_ripple": 83.0891694902662,
+  "runtime_band_output_uV_rms": 83.6883918892673,
+  "runtime_band_EIN_dBu": -79.08656855569451,
+  "runtime_harmonic_uV_rms": {
+    "60": 2.7458046013729374,
+    "120": 7.423528002466388,
+    "240": 3.9429857573689913,
+    "360": 2.7330990535295725,
+    "480": 3.138738178217779,
+    "600": 2.3423330497469306
+  },
+  "runtime_samples": 8820,
+  "runtime_vs_linearized_rms_error_percent": 0.7211799115061535,
+  "pink_decade_RMS_ratio_to_IEC_target": {
+    "20": 0.9862659636212436,
+    "200": 1.0006099846375962,
+    "2000": 1.00668007008787
+  },
+  "isolated_PSU": {
+    "output_uV_rms": 8.127384371407153,
+    "output_dBu": -99.58701806035145,
+    "harmonic_uV_rms": {
+      "60": 0.0023444502176908737,
+      "120": 5.773410853806228,
+      "240": 3.817890121963253,
+      "360": 2.862416898290419,
+      "480": 2.104743040701348,
+      "600": 1.4150482825300703
+    }
+  },
+  "host_rate_Hz": 44100,
+  "internal_rate_Hz": 352800,
+  "temperature_K": 300.15,
+  "factory_rms_noise_voltage_error_percent": -11.758766122635345,
+  "output_noise_dBu": -79.33272959469426,
+  "failed_runtime_solves": 0,
+  "failed_PSU_only_solves": 0,
+  "runtime_response": [
+    {
+      "hz": 1000,
+      "host_rate": 44100,
+      "declared_test_latency_samples": 512,
+      "gain_dB": -0.250219413104,
+      "phase_deg": -1.22645755414,
+      "failed_solves": 0,
+      "underrun_samples": 0
+    },
+    {
+      "hz": 20000,
+      "host_rate": 44100,
+      "declared_test_latency_samples": 512,
+      "gain_dB": -0.475810233052,
+      "phase_deg": -38.8103256939,
+      "failed_solves": 0,
+      "underrun_samples": 0
+    }
+  ],
+  "deterministic_8x_harmonic_and_IMD": [
+    {
+      "mode": 0,
+      "noise_mask": 0,
+      "GR_dB": 0,
+      "AM_IMD_pct": 0.0361466938,
+      "sideband_RSS_pct": 0.0305730816,
+      "sideband_abs_sum_pct": 0.0596668284,
+      "failed_solves": 0
+    },
+    {
+      "mode": 1,
+      "noise_mask": 0,
+      "GR_dB": 9.98301901,
+      "AM_IMD_pct": 1.5754698,
+      "sideband_RSS_pct": 1.11455962,
+      "sideband_abs_sum_pct": 1.64197228,
+      "failed_solves": 0
+    },
+    {
+      "mode": 2,
+      "noise_mask": 0,
+      "GR_dB": 9.53935114,
+      "hz": 100,
+      "output_dBu": 4.06569054,
+      "K2_pct": 0.00631950444,
+      "K3_pct": 0.578054961,
+      "THD_pct": 0.578132456,
+      "failed_solves": 0
+    },
+    {
+      "mode": 2,
+      "noise_mask": 0,
+      "GR_dB": 9.71983022,
+      "hz": 1000,
+      "output_dBu": 3.92250941,
+      "K2_pct": 0.00320897001,
+      "K3_pct": 0.0621800392,
+      "THD_pct": 0.06226896,
+      "failed_solves": 0
+    }
+  ],
+  "impedance_linearized_1kHz": {
+    "input_ohms_differential": 42987.73768924701,
+    "output_unloaded_ohms_differential": 21.944555966510833
+  },
+  "accepted_timing": "C15 and R35 not changed; prior baseline results retained, no new timing trim",
+  "noise_validation_5_percent_internal_gate": "PASS",
+  "real_time_performance": "not qualified",
+  "hardware_noise_accuracy": "typical -78 dBm vs measured -79.09 dBu; nominal difference about 1.09dB; not 5% voltage match"
+}

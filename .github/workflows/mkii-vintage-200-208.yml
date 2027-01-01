@@ -26,6 +26,16 @@ jobs:
           g++ -std=c++20 -O3 -DMKII_USE_UMFPACK -I staging/generated mkii/native/vintage/rate_response_probe.cpp -lumfpack -o staging/rate-response
           g++ -std=c++20 -O3 -DMKII_USE_UMFPACK -I staging/generated mkii/native/vintage/continuous_ac_probe.cpp -lumfpack -o staging/continuous-ac
           g++ -std=c++20 -O3 -pthread -DMKII_USE_UMFPACK -I staging/generated mkii/native/vintage/pipeline_response_probe.cpp -lumfpack -o staging/pipeline-response
+          g++ -std=c++20 -O3 -I staging/generated mkii/native/vintage/noise_probe.cpp -o staging/noise
+          g++ -std=c++20 -O3 -I staging/generated mkii/native/vintage/pink_noise_probe.cpp -o staging/pink-noise
+      - name: Verify circuit noise sources, runtime EIN and supply ripple
+        run: |
+          set -o pipefail
+          staging/noise 0 staging/noise-linear.bin
+          staging/noise 15 staging/noise-runtime.bin 8820
+          staging/noise 8 staging/noise-supply.bin 8820
+          staging/pink-noise staging/pink-noise.bin
+          python3 mkii/native/vintage/validate_noise.py staging/noise-linear.bin staging/noise-runtime.bin --pink staging/pink-noise.bin --psu staging/noise-supply.bin --check > staging/noise-validation.json
       - name: Run transistor circuit and pipeline tests
         run: |
           set -o pipefail

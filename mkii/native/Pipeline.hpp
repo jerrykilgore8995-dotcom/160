@@ -58,12 +58,19 @@ public:
         if(delaySamples<RateBridge::latency)return false;
 #endif
         delay=static_cast<std::uint64_t>(delaySamples);
+#ifdef MKII_VINTAGE
+        // Independent hardware noise for separate instances/channels; the
+        // explicit seed in the offline probe remains fully reproducible.
+        static std::atomic<unsigned> instanceNoiseSequence{0};
+        const unsigned instanceSeed=unsigned(std::chrono::steady_clock::now().time_since_epoch().count())
+            ^ (0x9e3779b9u*(1+instanceNoiseSequence.fetch_add(1,std::memory_order_relaxed)));
+#endif
         for (int i=0;i<channels;++i) {
             auto& v=voices[i];
             if (!v.solver.prepare(rate) || !v.prepareWake()) return false;
             v.outputResponse.prepare(rate);
 #ifdef MKII_VINTAGE
-            v.solver.enableResistorNoise(160208u+unsigned(i));
+            v.solver.enableCircuitNoise(instanceSeed+0x9e3779b9u*unsigned(i));
 #endif
             v.written.store(0,std::memory_order_relaxed);
             v.completed.store(0,std::memory_order_relaxed);

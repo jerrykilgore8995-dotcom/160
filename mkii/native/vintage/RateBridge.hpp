@@ -78,6 +78,7 @@ public:
         return result;
     }
     void enableResistorNoise(unsigned seed){core.enableResistorNoise(seed);}
+    void enableCircuitNoise(unsigned seed,unsigned mask=Solver::All){core.enableCircuitNoise(seed,mask);}
     unsigned failures()const{return core.failures();}
     double gainReductionDb()const{return gr;}
     bool aboveThreshold()const{return above;}

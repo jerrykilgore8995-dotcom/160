@@ -23,13 +23,18 @@ prior results, and MEASUREMENTS.json for tests of this port.
   and dielectric loss. PET and aluminum coefficients are reused surrogate
   fits from the prior passive bench, not claimed to be original manufacturer
   measurements. Other tantalum coupling caps originally retained linear charge + ESR; C21 and C35 now use the SSL V19 bounded nonlinear tantalum model and C12 the SSL V19 WIMA MKP model (see upgrade below).
-- Native resistors include seeded independent Johnson-current noise when
-  running the plugin pipeline. Noise is held during numerical substeps.
-  No unverified resistor excess-noise materials or semiconductor noise levels
-  are invented. Noise is disabled by default in the deterministic probe.
+- Runtime noise is generated at the actual circuit nodes, including Johnson
+  noise, bias-dependent resistor excess noise, bipolar/diode shot noise,
+  JFET gate shot and channel thermal noise, and reduced power-supply dynamics.
+  The factory BOM identifies resistor tolerances, not the noise index of
+  each original specimen; the documented material profiles are estimates.
+  See NOISE_VALIDATION.md for source parameters, measured residuals and limits.
+  Deterministic probes leave stochastic noise disabled unless requested.
 - Output OA6 is the compensated LM301 die candidate with complementary BC341
-  and BC361, original feedback/bootstrap and actual 600-ohm load. Steady rails
-  replace the LM723 and startup/mute circuit. Reference board bias comes from
+  and BC361, original feedback/bootstrap and actual 600-ohm load. The runtime
+  uses a reduced full-wave supply/regulated-rail model; startup/mute and
+  the complete LM723/negative pass-device circuit are not in the live deck.
+  Reference board bias comes from
   the prior pass-9 physical mains simulation; it is a numerical initialization,
   not a newly measured operating point. The meter's electrical load remains.
 - The initial flattened native circuit had 578 unknowns; the expanded passive

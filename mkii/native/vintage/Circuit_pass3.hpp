@@ -96,7 +96,40 @@ inline Dual dmin(Dual a,Dual b){return a.value<=b.value?a:b;}
 inline Dual dmax(Dual a,Dual b){return a.value>=b.value?a:b;}
 struct Behavior {int a,b,id; std::vector<int> deps;};
 struct Constant { int kind; double value; };
-struct R { int a,b; double conductance; int control; };
+struct R { int a,b; double conductance; int control; double excess=0; bool thermal=true; };
+// Parallel OU relaxation processes approximate a one-sided 1/f PSD. Each
+// has stationary variance d(log f); a multirate exact AR transition retains
+// the very long time constants without an expensive update every substep.
+struct PinkNoise {
+    static constexpr int bands=14;
+    struct Band { double state=0,a=0,sigma=0; unsigned stride=1, left=1; };
+    std::array<Band,bands> bs{};
+    double sum=0;
+    template<class G> void prepare(double fs,G&& normal) {
+        sum=0;
+        constexpr double spacing=1.151292546497023; // half decade
+        for(int i=0;i<bands;++i) {
+            const double fc=.03162277660168379*std::exp(spacing*i);
+            auto& b=bs[i];
+            b.stride=std::max(1u,unsigned(fs/(32*fc)));
+            b.left=b.stride;
+            b.a=std::exp(-6.283185307179586*fc*b.stride/fs);
+            // Finite-rate correction for the upper two relaxation bands:
+            // fit the *source PSD* (not hardware output) to 1/f over
+            // 20Hz–20kHz at the supported 44.1kHz/8x integration rate.
+            const double variance=i==12?1.184:(i==13?1.42:spacing);
+            b.sigma=std::sqrt(-std::expm1(-12.566370614359172*fc*b.stride/fs)*variance);
+            b.state=std::sqrt(variance)*normal();sum+=b.state;
+        }
+    }
+    template<class G> double next(G&& normal) {
+        for(auto& b:bs) if(--b.left==0) {
+            const double v=b.a*b.state+b.sigma*normal();
+            sum+=v-b.state;b.state=v;b.left=b.stride;
+        }
+        return sum;
+    }
+};
 struct C { int a,b; double value, alpha=0, beta=0, vb2=0, q1=0, q2=0, q=0;
     double charge(double u) const {
         if(vb2>0){const double x=u*u;return value*(u+x*(alpha+beta*u)/(1+x/vb2));}
@@ -107,16 +140,16 @@ struct C { int a,b; double value, alpha=0, beta=0, vb2=0, q1=0, q2=0, q=0;
         return value*(1+u*(2*alpha+3*beta*u));
     } };
 struct I { int a,b; double value; };
-struct V { int a,b,k; double value; };
+struct V { int a,b,k; double value; int rail=0; };
 struct Control { int a,b,p,m; double gain; };
 struct DModel { double is,n,cjo,vj,m,tt,fc,bv,ibv; };
 struct QModel {
     double is,bf,nf,vaf,ikf,ise,ne,br,nr,var,ikr,isc,nc,cje,vje,mje,cjc,vjc,mjc,tf,tr,fc;
 };
 struct JModel { double vto,beta,is,lambda; };
-struct D { int a,b; double q1=0,q2=0,q=0,slope=0; std::array<int,4> slots{}; };
-struct Q { int c,b,e; double f1=0,f2=0,f=0,r1=0,r2=0,r=0; Jet fq{},rq{}; int sign=1; std::array<int,9> slots{}; };
-struct J { int d,g,s; std::array<int,9> slots{}; };
+struct D { int a,b; double q1=0,q2=0,q=0,slope=0,shot=0; std::array<int,4> slots{}; };
+struct Q { int c,b,e; double f1=0,f2=0,f=0,r1=0,r2=0,r=0; Jet fq{},rq{}; double shotCE=0,shotBE=0,shotBC=0; int sign=1; std::array<int,9> slots{}; };
+struct J { int d,g,s; double shotGS=0,shotGD=0,channelG=0; std::array<int,9> slots{}; };
 
 struct Circuit {
     int size=0,nodes=0,out=0,control=0,level=0,outMinus=0,drive=0,rectout=0;
@@ -188,12 +221,24 @@ public:
             ++subdivisions;
         } else {
             std::copy(previous.begin(),previous.end(),x.begin());
+            if(noiseMask&Junction)stampNonlinear<false>(); // restore device noise operating point
             ++misses;
         }
         return (x[deck.out]-x[deck.outMinus])/fullScalePeakVolts;
     }
 
-    void enableResistorNoise(unsigned seed) { resistorNoise=true; rng.seed(seed); gaussian.reset(); }
+    // Legacy call retained for existing diagnostics; production enables all
+    // physical sources explicitly. Noise groups can be isolated on the bench.
+    enum Noise : unsigned { Johnson=1, Excess=2, Junction=4, Supply=8, All=15 };
+    void enableResistorNoise(unsigned seed) { enableCircuitNoise(seed,Johnson); }
+    void enableCircuitNoise(unsigned seed,unsigned mask=All) {
+        noiseMask=mask;resistorNoise=mask!=0;rng.seed(seed);gaussian.reset();
+        pink.clear();pink.resize(deck.resistors.size());
+        auto n=[&]{return gaussian(rng);};
+        if(mask&Excess)for(size_t i=0;i<pink.size();++i)
+            if(deck.resistors[i].excess>0)pink[i].prepare(hostRate,n);
+        railPhase=0; rawRail={24.,24.}; railAverage={24.,24.};
+    }
     double controlVolts() const { return x[deck.control]; }
     double levelVolts() const { return x[deck.level]; }
     double gainReductionDb() const { return std::max(0.0,-x[deck.drive]*.5/.002981); }
@@ -240,6 +285,35 @@ public:
             vec(hi);
         }
     }
+    void exportNoiseSources(std::ostream& out) const {
+        auto source=[&](int group,int a,int b,double white,double pinkPSD){
+            if(white>0 || pinkPSD>0)out<<group<<","<<a<<","<<b<<","<<white<<","<<pinkPSD<<"\n";
+        };
+        for(const auto& d:deck.resistors) {
+            const double g=d.control?controlG[d.control]:d.conductance;
+            if(d.thermal)source(1,d.a,d.b,4*kT*g,0);
+            const double i=g*(noiseVoltage(d.a)-noiseVoltage(d.b))*d.excess;
+            source(2,d.a,d.b,0,i*i/std::log(10.));
+        }
+        for(const auto& d:deck.diodes)source(4,d.a,d.b,2*electron*d.shot,0);
+        for(const auto& d:deck.bjts) {
+            source(4,d.c,d.e,2*electron*d.shotCE,0);
+            source(4,d.b,d.e,2*electron*d.shotBE,0);
+            source(4,d.b,d.c,2*electron*d.shotBC,0);
+        }
+        for(const auto& d:deck.jfets) {
+            source(4,d.g,d.s,2*electron*d.shotGS,0);
+            source(4,d.g,d.d,2*electron*d.shotGD,0);
+            source(4,d.d,d.s,4*kT*d.channelG,0);
+        }
+        int pos=-1,neg=-1;
+        for(const auto& d:deck.sources) {
+            if(d.rail==1)pos=d.k;
+            if(d.rail==2)neg=d.k;
+        }
+        source(8,pos,neg,7.5e-6*7.5e-6/9900.,0);
+        source(8,neg,-1,20e-9*20e-9,0);
+    }
 #endif
 
 private:
@@ -256,17 +330,78 @@ private:
         }
     }
 
-    // One independent, two-sided band-limited Norton sample per resistor.
-    // Held over Newton/continuation/substeps so numerical iteration never redraws noise.
+    // Independent physical stochastic sources with one-sided density convention.
+    // Held over Newton/continuation/substeps; numerical iteration never redraws.
+    void addNoise(int a,int b,double i) {
+        if(a>=0)noiseRhs[a]-=i;
+        if(b>=0)noiseRhs[b]+=i;
+    }
+    static constexpr double kT=1.380649e-23*300.15, electron=1.602176634e-19;
+    double noiseVoltage(int node) const {return node>=0?previous[node]:fixed[-node-1];}
     void prepareNoise() {
         if(!resistorNoise)return;
         std::fill(noiseRhs.begin(),noiseRhs.end(),0.);
-        constexpr double kT=1.380649e-23*300.15;
-        for(const auto& d:deck.resistors) {
+        auto n=[&]{return gaussian(rng);};
+        for(size_t index=0;index<deck.resistors.size();++index) {
+            const auto& d=deck.resistors[index];
             const double g=d.control?controlG[d.control]:d.conductance;
-            const double i=std::sqrt(2*kT*g*hostRate)*gaussian(rng);
-            if(d.a>=0)noiseRhs[d.a]-=i;
-            if(d.b>=0)noiseRhs[d.b]+=i;
+            double i=0;
+            if((noiseMask&Johnson)&&d.thermal)i=std::sqrt(2*kT*g*hostRate)*n();
+            if((noiseMask&Excess)&&d.excess>0) {
+                const double bias=noiseVoltage(d.a)-noiseVoltage(d.b);
+                i+=g*bias*d.excess/std::sqrt(std::log(10.))*pink[index].next(n);
+            }
+            addNoise(d.a,d.b,i);
+        }
+        if(noiseMask&Junction) {
+            auto shot=[&](int a,int b,double flow){if(flow>0)addNoise(a,b,std::sqrt(electron*flow*hostRate)*n());};
+            for(const auto& d:deck.diodes)shot(d.a,d.b,d.shot);
+            for(const auto& d:deck.bjts){shot(d.c,d.e,d.shotCE);shot(d.b,d.e,d.shotBE);shot(d.b,d.c,d.shotBC);}
+            for(const auto& d:deck.jfets) {
+                shot(d.g,d.s,d.shotGS);shot(d.g,d.d,d.shotGD);
+                if(d.channelG>0)addNoise(d.d,d.s,std::sqrt(2*kT*d.channelG*hostRate)*n());
+            }
+        }
+        if(noiseMask&Supply) {
+            // Reduced secondary/bridge/reservoir solution at the actual
+            // internal sample rate. Original C2/C3=470uF, full-wave 60Hz.
+            // T1 secondary RMS and winding resistance are estimates pending
+            // winding data; no output hiss or arbitrary hum injection.
+            railPhase+=6.283185307179586*60/hostRate;
+            if(railPhase>=6.283185307179586)railPhase-=6.283185307179586;
+            constexpr double cap=470e-6, winding=2., vf=.7;
+            const double crest=18.*std::sqrt(2.)*std::abs(std::cos(railPhase))-vf;
+            std::array<double,2> load{.002,.002}; // 723/negative regulator own bias allowance
+            for(const auto& d:deck.sources)if(d.rail) {
+                const int side=(d.rail==2||d.rail==4)?1:0;
+                const double current=previous[d.k]*(side?1.:-1.);
+                load[side]+=std::max(0.,current);
+            }
+            for(int side=0;side<2;++side) {
+                const double free=rawRail[side]-load[side]/(cap*hostRate);
+                if(crest>free) {
+                    const double equilibrium=crest-winding*load[side];
+                    rawRail[side]=equilibrium+(rawRail[side]-equilibrium)*std::exp(-1/(hostRate*winding*cap));
+                } else rawRail[side]=free;
+                railAverage[side]+=(rawRail[side]-railAverage[side])*(-std::expm1(-1/(hostRate*.2)));
+            }
+            // Datasheet's 86 dB ripple rejection with reference bypass.
+            // The original's C5 is 22uF, so this is a conservative equivalent
+            // rather than a claim of an extracted regulator noise spectrum.
+            constexpr double rejection=5.011872336272725e-5;
+            constexpr double en=7.5e-6/std::sqrt(9900.);
+            const double referenceNoise=en*std::sqrt(hostRate/2)*n();
+            // Separate negative tracker amplifier noise. The shared 723
+            // reference is correlated with opposite polarity at +/-15V.
+            constexpr double tracker=20e-9;
+            const double positive=rejection*(rawRail[0]-railAverage[0])+referenceNoise;
+            const double negative=-(referenceNoise+rejection*(rawRail[1]-railAverage[1]))+tracker*std::sqrt(hostRate/2)*n();
+            for(const auto& d:deck.sources) {
+                if(d.rail==1)noiseRhs[d.k]+=positive;
+                if(d.rail==2)noiseRhs[d.k]+=negative;
+                if(d.rail==3)noiseRhs[d.k]+=rawRail[0]-24.;
+                if(d.rail==4)noiseRhs[d.k]+=24.-rawRail[1];
+            }
         }
     }
 
@@ -543,15 +678,19 @@ private:
             auto& d=deck.diodes[at];
             const Jet voltage{v(d.a)-v(d.b),1,0};
             Jet i=junction(voltage,m.n*thermal,m.is);
+            const double diffusionShot=std::max(0.,i.value+m.is)+m.is;
+            double avalancheShot=0;
             if constexpr (m.bv>0) {
                 // Reverse exponential avalanche. BV/IBV specified at the measured knee.
                 const double z=(-voltage.value-m.bv)/(m.n*thermal);
                 if(z>-25) {
                     const double cap=std::min(z,60.0), ex=std::exp(cap);
-                    i.value -= m.ibv*ex*(1+z-cap);
+                    avalancheShot=m.ibv*ex*(1+z-cap);
+                    i.value -= avalancheShot;
                     i.p += m.ibv*ex/(m.n*thermal);
                 }
             }
+            d.shot=diffusionShot+avalancheShot;
             double j=i.value+voltage.value*gmin;
             double g=i.p+gmin;
             if constexpr (m.cjo!=0 || m.tt!=0) {
@@ -586,6 +725,9 @@ private:
             const Jet transport=(f-r)*baseCharge;
             Jet ibf=f*(1/m.bf)+junction(be,m.ne*thermal,m.ise)+be*gmin;
             Jet ibr=r*(1/m.br)+junction(bc,m.nc*thermal,m.isc)+bc*gmin;
+            d.shotCE=(std::max(f.value+m.is,0.)+std::max(r.value+m.is,0.))*std::abs(baseCharge.value);
+            d.shotBE=std::max(0.,ibf.value-be.value*gmin+m.is/m.bf+m.ise)+m.is/m.bf+m.ise;
+            d.shotBC=std::max(0.,ibr.value-bc.value*gmin+m.is/m.br+m.isc)+m.is/m.br+m.isc;
             if constexpr (m.cje!=0 || m.tf!=0 || m.cjc!=0 || m.tr!=0) {
                 if constexpr (sizing) {
                     bjtStorage.push_back(at);
@@ -614,7 +756,7 @@ private:
         });
         stamp_jfets([&]<JModel m,int sign>(int begin,int count) {
         for (int at=begin;at<begin+count;++at) {
-            const auto& d=deck.jfets[at];
+            auto& d=deck.jfets[at];
             const Jet gs{sign*(v(d.g)-v(d.s)),1,0},gd{sign*(v(d.g)-v(d.d)),0,1};
             const Jet ds=gs-gd;
             const bool reverse=ds.value<0;
@@ -625,6 +767,9 @@ private:
             const Jet id=ids*(reverse ? -1 : 1);
             const Jet igs=junction(gs,thermal,m.is)+gs*gmin;
             const Jet igd=junction(gd,thermal,m.is)+gd*gmin;
+            d.shotGS=std::max(0.,igs.value-gs.value*gmin+m.is)+m.is;
+            d.shotGD=std::max(0.,igd.value-gd.value*gmin+m.is)+m.is;
+            d.channelG=(2./3)*std::abs(id.p+id.q);
             terminal<sizing>(d.d,d.d,d.g,d.s,sign,id-igd,d.slots.data());
             terminal<sizing>(d.g,d.d,d.g,d.s,sign,igs+igd,d.slots.data()+3);
             terminal<sizing>(d.s,d.d,d.g,d.s,sign,(id+igs)*-1,d.slots.data()+6);
@@ -726,6 +871,9 @@ private:
     Sparse matrix,fallback; unsigned pivotFallbacks=0;
     std::vector<double> x,previous,fixed,savedNodes,noiseRhs;
     bool resistorNoise=false;
+    unsigned noiseMask=0; double railPhase=0;
+    std::array<double,2> rawRail{24.,24.},railAverage{24.,24.};
+    std::vector<PinkNoise> pink;
     std::mt19937_64 rng;
     std::normal_distribution<double> gaussian;
     std::vector<History> savedHistory;
