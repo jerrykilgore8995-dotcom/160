@@ -50,3 +50,13 @@ if(MKII_REDUCED_RUNTIME)
     target_link_libraries(Vst3ReducedSmoke PRIVATE juce::juce_audio_processors juce::juce_gui_basics
                                                   juce::juce_recommended_config_flags)
 endif()
+
+
+if(MKII_NATIVE_RUNTIME AND MKII_REDUCED_RUNTIME)
+    juce_add_console_app(PresetSmoke)
+    target_sources(PresetSmoke PRIVATE PresetSmoke.cpp Plugin.cpp)
+    target_compile_features(PresetSmoke PRIVATE cxx_std_20)
+    target_compile_definitions(PresetSmoke PRIVATE MKII_NATIVE=1 JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 NOMINMAX)
+    target_link_libraries(PresetSmoke PRIVATE juce::juce_audio_processors juce::juce_gui_basics
+                                              juce::juce_recommended_config_flags)
+endif()
