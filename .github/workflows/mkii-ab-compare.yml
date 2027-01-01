@@ -1,4 +1,4 @@
-name: MKII matched 10 dB timing versus input level
+name: MKII release-rate A/B at 1–40 dB (original 22uF)
 on:
   push:
     branches: [mkii-ab-comparison]
@@ -9,7 +9,7 @@ permissions:
 jobs:
   comparison:
     runs-on: windows-2022
-    timeout-minutes: 25
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -28,13 +28,13 @@ jobs:
           run-id: 53153480751
           github-token: ${{ github.token }}
           path: new
-      - name: Directly test both shipped native DLLs at calibrated levels
+      - name: Release-to-silence and finite-tail VCA-control measurements at 44.1kHz
         shell: pwsh
         run: |
-          python -u measurement/sweep_10db.py old new | Tee-Object -FilePath matched-10db-results.jsonl
+          python -u measurement/sweep_release.py old new | Tee-Object -FilePath release-ab-results.jsonl
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: MKII-matched-10dB-timing
-          path: matched-10db-results.jsonl
+          name: MKII-22uF-release-AB-1-40dB
+          path: release-ab-results.jsonl
