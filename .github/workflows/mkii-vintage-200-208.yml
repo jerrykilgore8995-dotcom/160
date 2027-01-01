@@ -10,6 +10,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y libngspice0 libsuitesparse-dev python3-numpy
+      - name: Verify exact SSL passive profile generation and SPICE impedance
+        working-directory: circuit/vintage
+        run: |
+          mkdir -p ../../staging
+          python3 ssl_cap_profiles.py --check
+          python3 ssl_cap_validation.py --output ../../staging/ssl-passives.json
       - name: Flatten original-module circuit
         run: python3 mkii/native/vintage/compile_pass9.py circuit/vintage/native_pass9_fixed_rail.cir circuit/vintage/bias_reference.raw staging/generated/Deck.hpp
       - name: Build physical solver and MKII processing pipeline

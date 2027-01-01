@@ -97,9 +97,15 @@ inline Dual dmax(Dual a,Dual b){return a.value>=b.value?a:b;}
 struct Behavior {int a,b,id; std::vector<int> deps;};
 struct Constant { int kind; double value; };
 struct R { int a,b; double conductance; int control; };
-struct C { int a,b; double value, alpha=0, beta=0, q1=0, q2=0, q=0;
-    double charge(double u) const { return value*u*(1+u*(alpha+beta*u)); }
-    double derivative(double u) const { return value*(1+u*(2*alpha+3*beta*u)); } };
+struct C { int a,b; double value, alpha=0, beta=0, vb2=0, q1=0, q2=0, q=0;
+    double charge(double u) const {
+        if(vb2>0){const double x=u*u;return value*(u+x*(alpha+beta*u)/(1+x/vb2));}
+        return value*u*(1+u*(alpha+beta*u));
+    }
+    double derivative(double u) const {
+        if(vb2>0){const double x=u*u,d=1+x/vb2;return value*(1+(2*alpha*u+3*beta*x+beta*x*x/vb2)/(d*d));}
+        return value*(1+u*(2*alpha+3*beta*u));
+    } };
 struct I { int a,b; double value; };
 struct V { int a,b,k; double value; };
 struct Control { int a,b,p,m; double gain; };

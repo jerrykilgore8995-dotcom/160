@@ -102,8 +102,12 @@ def expand(lines, prefix="", mapping=None, parent=None):
             # Explicit charge polynomial from CAP_FILM/CAP_ELEC, with the
             # same orientation and state equation in SPICE and native BDF2.
             expr=args[2][2:].strip("'")
-            assert expr.endswith("*(v(x,b)+a2*v(x,b)^2+a3*v(x,b)^3)"),expr
-            value=(evaluate(expr.split("*(v(x,b)")[0],env),env["a2"],env["a3"])
+            if expr=="cm*(v(x,b)+v(x,b)^2*(a2+a3*v(x,b))/(1+v(x,b)^2/vb2))":
+                # Exact SSL V19 bounded tantalum charge, represented directly in MNA.
+                value=(env["cm"],env["a2"],env["a3"],env["vb2"])
+            else:
+                assert expr.endswith("*(v(x,b)+a2*v(x,b)^2+a3*v(x,b)^3)"),expr
+                value=(evaluate(expr.split("*(v(x,b)")[0],env),env["a2"],env["a3"],0.)
         elif kind in "rcvi":
             expr = " ".join(a for a in args[2:] if not a.startswith(("tc1=","tc2="))) if kind=="r" else (args[3] if args[2] == "dc" else args[2])
             value = 0 if name in {"vinp","vinm"} else evaluate(expr, env)
@@ -112,9 +116,15 @@ def expand(lines, prefix="", mapping=None, parent=None):
             expr=literal.sub(lambda m: repr(float(m[1])*next(v for k,v in scales.items() if m[2].startswith(k))),expr.strip("{}"))
             deps=[]
             def repl(m):
-                term=node(m[2]) if m[1]=="v" else prefix+m[2]
-                if term not in deps: deps.append(term)
-                return "u"+str(deps.index(term))
+                def var(term):
+                    if term not in deps:deps.append(term)
+                    return "u"+str(deps.index(term))
+                if m[1]=="v":
+                    ports=m[2].split(",")
+                    if len(ports)==2:return "("+var(node(ports[0]))+"-"+var(node(ports[1]))+")"
+                    assert len(ports)==1
+                    return var(node(ports[0]))
+                return var(prefix+m[2])
             expr=re.sub(r"\b([vi])\(([^)]+)\)",repl,expr)
             tree=ast.parse(expr,mode="eval")
             def emit(n):
@@ -197,7 +207,14 @@ def bias(name):
         return op.get(f"v({spice_name(instance)}#{pin})",
                       op.get(f"v({ext})",known.get(ext,(0,0))[1]))
     if name in nodes:
-        return op[f"v({name})"]
+        key=f"v({name})"
+        if key in op:return op[key]
+        # The new series loss and absorption nodes are initialized from the
+        # previous cap's dielectric potential (zero loss/DA current). Never
+        # silently initialize unrelated missing nodes.
+        m=re.fullmatch(r"(xc(?:12|21|35))\.(s|d[123])",name)
+        if m:return op[f"v({m[1]}.x)"]
+        raise KeyError(key)
     branch = spice_name(name)
     return op.get(f"i({branch})",op.get("i(a$poly$"+branch+")",0.))
 
@@ -229,8 +246,8 @@ for kind,name,pins,data in devices:
         add("resistors",f"{a}, {b}, {fmt(1/data)}, {dict(r70a=1,r70b=2,r40a=3,r40b=4,r80a=5,r80b=6).get(name,0)}")
     elif kind in "ci":
         if kind=="c":
-            c,alpha,beta=data if isinstance(data,tuple) else (data,0.,0.)
-            add("capacitors",f"{a}, {b}, {fmt(c)}, {fmt(alpha)}, {fmt(beta)}")
+            c,alpha,beta,vb2=data if isinstance(data,tuple) else (data,0.,0.,0.)
+            add("capacitors",f"{a}, {b}, {fmt(c)}, {fmt(alpha)}, {fmt(beta)}, {fmt(vb2)}")
         else:
             add("currents",f"{a}, {b}, {fmt(data)}")
     elif kind=="v":

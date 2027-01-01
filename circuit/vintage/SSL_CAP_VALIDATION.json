@@ -1,0 +1,325 @@
+{
+  "ssl_source_commit": "f04d8984e0588a32a717cb932e4c7ae7033c2dac",
+  "source_branch": "Testing-/e26e27-vendor",
+  "baseline_commit": "95f58aea512a5606e89d66f55daad46a1dcf4e18",
+  "sample_rate": 44100,
+  "load_ohms": 600,
+  "native_after_unknowns": 587,
+  "capacitors": {
+    "C12": {
+      "nominal_F": 3.3e-07,
+      "main_F": 3.3e-07,
+      "ESR_ohm": 0.021702946785258453,
+      "loss_R_ohm": 0.22292409537450664,
+      "loss_tau_s": 0.0001061032953945969,
+      "leak_ohm": 200000000000.0,
+      "DA_fractions": [
+        0.00015,
+        0.0001,
+        0.00025
+      ],
+      "DA_tau_s": [
+        0.001,
+        0.1,
+        100.0
+      ],
+      "characterization_bias_V": 0,
+      "series_C_120Hz_F": 3.300301113355378e-07,
+      "tan_delta_120Hz": 0.0001339674846839005
+    },
+    "C21": {
+      "nominal_F": 4.7e-06,
+      "main_F": 4.7323728576288854e-06,
+      "ESR_ohm": 1.7361702127659575,
+      "loss_R_ohm": 10.42215735323997,
+      "loss_tau_s": 0.0005,
+      "leak_ohm": 150000000.0,
+      "DA_fractions": [
+        0.003,
+        0.007,
+        0.022
+      ],
+      "DA_tau_s": [
+        0.001,
+        0.1,
+        100.0
+      ],
+      "characterization_bias_V": 2.2,
+      "series_C_120Hz_F": 4.699999977415254e-06,
+      "tan_delta_120Hz": 0.03999999980778939
+    },
+    "C35": {
+      "nominal_F": 2.2e-05,
+      "main_F": 2.2151544919261524e-05,
+      "ESR_ohm": 0.3709090909090909,
+      "loss_R_ohm": 2.2266512473321285,
+      "loss_tau_s": 0.0005,
+      "leak_ohm": 150000000.0,
+      "DA_fractions": [
+        0.003,
+        0.007,
+        0.022
+      ],
+      "DA_tau_s": [
+        0.001,
+        0.1,
+        100.0
+      ],
+      "characterization_bias_V": 2.2,
+      "series_C_120Hz_F": 2.199999997741361e-05,
+      "tan_delta_120Hz": 0.039999999958933836
+    }
+  },
+  "standalone_spice_impedance_checks": [
+    {
+      "cap": "C12",
+      "bias_V": 0.0,
+      "dielectric_V": 0.0,
+      "DC_current_A": -0.0,
+      "expected_DC_A": 0.0,
+      "points": 61,
+      "max_complex_relative_error_pct": 1.1767292120223356e-08
+    },
+    {
+      "cap": "C21",
+      "bias_V": 0.0,
+      "dielectric_V": 0.0,
+      "DC_current_A": -0.0,
+      "expected_DC_A": 0.0,
+      "points": 61,
+      "max_complex_relative_error_pct": 2.7544009598246135e-11
+    },
+    {
+      "cap": "C21",
+      "bias_V": 2.2,
+      "dielectric_V": 2.199999821677877,
+      "DC_current_A": 1.4666665437701454e-08,
+      "expected_DC_A": 1.4666665477852513e-08,
+      "points": 61,
+      "max_complex_relative_error_pct": 2.951872322518015e-11
+    },
+    {
+      "cap": "C21",
+      "bias_V": -0.5,
+      "dielectric_V": -0.499999148918979,
+      "DC_current_A": -6.999984297761941e-08,
+      "expected_DC_A": -6.999984302285536e-08,
+      "points": 61,
+      "max_complex_relative_error_pct": 2.1862625942219227e-11
+    },
+    {
+      "cap": "C35",
+      "bias_V": 0.0,
+      "dielectric_V": 0.0,
+      "DC_current_A": -0.0,
+      "expected_DC_A": 0.0,
+      "points": 61,
+      "max_complex_relative_error_pct": 1.1778972785400232e-11
+    },
+    {
+      "cap": "C35",
+      "bias_V": 2.2,
+      "dielectric_V": 2.1999999619024493,
+      "DC_current_A": 1.4666666992013688e-08,
+      "expected_DC_A": 1.4666666412682996e-08,
+      "points": 61,
+      "max_complex_relative_error_pct": 8.225896603750497e-12
+    },
+    {
+      "cap": "C35",
+      "bias_V": -0.5,
+      "dielectric_V": -0.4999998181708633,
+      "DC_current_A": -6.99999667119755e-08,
+      "expected_DC_A": -6.999996646262687e-08,
+      "points": 61,
+      "max_complex_relative_error_pct": 1.7249369816219257e-11
+    }
+  ],
+  "native_before_after_audio": [
+    {
+      "before": {
+        "hz": 100,
+        "input_dBu": 4,
+        "ratio": 1,
+        "threshold_Vrms": 0.2,
+        "gain_dB": -0.2662829605,
+        "phase_deg": 3.231291916,
+        "THD_pct": 0.001337154213,
+        "harmonics_below_nyquist": 20,
+        "K2_pct": 0.001272651425,
+        "K3_pct": 0.0003069318817,
+        "DC_V": -0.002651548595,
+        "GR_dB": 0,
+        "failed_solves": 0,
+        "realtime_factor": 21.97598289
+      },
+      "after": {
+        "hz": 100,
+        "input_dBu": 4,
+        "ratio": 1,
+        "threshold_Vrms": 0.2,
+        "gain_dB": -0.2683497361,
+        "phase_deg": 3.230591004,
+        "THD_pct": 0.001335177615,
+        "harmonics_below_nyquist": 20,
+        "K2_pct": 0.001271873516,
+        "K3_pct": 0.0003046001266,
+        "DC_V": -0.002651527279,
+        "GR_dB": 0,
+        "failed_solves": 0,
+        "realtime_factor": 8.829503728
+      },
+      "gain_delta_dB": -0.002066775600000015,
+      "THD_delta_pct_points": -1.9765979999998833e-06
+    },
+    {
+      "before": {
+        "hz": 1000,
+        "input_dBu": 18,
+        "ratio": 1,
+        "threshold_Vrms": 0.2,
+        "gain_dB": -0.2546638321,
+        "phase_deg": -1.238931148,
+        "THD_pct": 0.009146500876,
+        "harmonics_below_nyquist": 20,
+        "K2_pct": 0.008599396019,
+        "K3_pct": 0.001357516144,
+        "DC_V": -0.002887943525,
+        "GR_dB": 0,
+        "failed_solves": 0,
+        "realtime_factor": 16.10924602
+      },
+      "after": {
+        "hz": 1000,
+        "input_dBu": 18,
+        "ratio": 1,
+        "threshold_Vrms": 0.2,
+        "gain_dB": -0.2544499028,
+        "phase_deg": -1.235606839,
+        "THD_pct": 0.00914713304,
+        "harmonics_below_nyquist": 20,
+        "K2_pct": 0.008599936473,
+        "K3_pct": 0.001357578609,
+        "DC_V": -0.002889107407,
+        "GR_dB": 0,
+        "failed_solves": 0,
+        "realtime_factor": 13.86183776
+      },
+      "gain_delta_dB": 0.0002139292999999709,
+      "THD_delta_pct_points": 6.321639999997547e-07
+    },
+    {
+      "before": {
+        "hz": 1000,
+        "input_dBu": 4,
+        "ratio": 1,
+        "threshold_Vrms": 0.2,
+        "gain_dB": -0.2510516247,
+        "phase_deg": -1.240520566,
+        "THD_pct": 0.002864968387,
+        "harmonics_below_nyquist": 20,
+        "K2_pct": 0.0027870669,
+        "K3_pct": 0.0005597825633,
+        "DC_V": -0.002987431144,
+        "GR_dB": 0,
+        "failed_solves": 0,
+        "realtime_factor": 10.92745418
+      },
+      "after": {
+        "hz": 1000,
+        "input_dBu": 4,
+        "ratio": 1,
+        "threshold_Vrms": 0.2,
+        "gain_dB": -0.2508376934,
+        "phase_deg": -1.237196335,
+        "THD_pct": 0.002865187727,
+        "harmonics_below_nyquist": 20,
+        "K2_pct": 0.002787275896,
+        "K3_pct": 0.0005598327512,
+        "DC_V": -0.002986603383,
+        "GR_dB": 0,
+        "failed_solves": 0,
+        "realtime_factor": 10.92447994
+      },
+      "gain_delta_dB": 0.00021393129999996985,
+      "THD_delta_pct_points": 2.1934000000002965e-07
+    },
+    {
+      "before": {
+        "hz": 1000,
+        "input_dBu": 4,
+        "ratio": 4,
+        "threshold_Vrms": 0.2,
+        "gain_dB": -12.02942653,
+        "phase_deg": -1.215498941,
+        "THD_pct": 0.04271231372,
+        "harmonics_below_nyquist": 20,
+        "K2_pct": 0.0004120124931,
+        "K3_pct": 0.04271000603,
+        "DC_V": -0.003111615646,
+        "GR_dB": 11.67636721,
+        "failed_solves": 0,
+        "realtime_factor": 16.96872282
+      },
+      "after": {
+        "hz": 1000,
+        "input_dBu": 4,
+        "ratio": 4,
+        "threshold_Vrms": 0.2,
+        "gain_dB": -12.02921278,
+        "phase_deg": -1.212175093,
+        "THD_pct": 0.0427132748,
+        "harmonics_below_nyquist": 20,
+        "K2_pct": 0.0004122218937,
+        "K3_pct": 0.04271096455,
+        "DC_V": -0.003114117809,
+        "GR_dB": 11.67636716,
+        "failed_solves": 0,
+        "realtime_factor": 27.49379177
+      },
+      "gain_delta_dB": 0.0002137500000003456,
+      "THD_delta_pct_points": 9.610800000003916e-07
+    },
+    {
+      "before": {
+        "hz": 20,
+        "input_dBu": 4,
+        "ratio": 1,
+        "threshold_Vrms": 0.2,
+        "gain_dB": -0.5117170926,
+        "phase_deg": 16.65464829,
+        "THD_pct": 0.01030433115,
+        "harmonics_below_nyquist": 20,
+        "K2_pct": 0.006804409235,
+        "K3_pct": 0.004809927928,
+        "DC_V": -0.001165372132,
+        "GR_dB": 0,
+        "failed_solves": 0,
+        "realtime_factor": 4.966214912
+      },
+      "after": {
+        "hz": 20,
+        "input_dBu": 4,
+        "ratio": 1,
+        "threshold_Vrms": 0.2,
+        "gain_dB": -0.5141091785,
+        "phase_deg": 16.62331554,
+        "THD_pct": 0.01013308891,
+        "harmonics_below_nyquist": 20,
+        "K2_pct": 0.006691534589,
+        "K3_pct": 0.004735186398,
+        "DC_V": -0.001174745755,
+        "GR_dB": 0,
+        "failed_solves": 0,
+        "realtime_factor": 22.0266217
+      },
+      "gain_delta_dB": -0.0023920859000000627,
+      "THD_delta_pct_points": -0.0001712422399999993
+    }
+  ],
+  "pipeline_offline": {
+    "output_rms": 0.0315761,
+    "failed_solves": 0
+  },
+  "notes": "20 Hz low-level harmonics may include residual settling; 0.3s pre-roll does not equilibrate the long DA cells. Not hardware verification; representative source model physics only."
+}

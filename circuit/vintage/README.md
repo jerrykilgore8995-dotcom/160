@@ -21,7 +21,7 @@ prior results, and MEASUREMENTS.json for tests of this port.
 - CAP_FILM and CAP_ELEC use actual nonlinear charge equations plus ESR, leakage
   and dielectric loss. PET and aluminum coefficients are reused surrogate
   fits from the prior passive bench, not claimed to be original manufacturer
-  measurements. Other tantalum coupling caps retain linear charge + ESR.
+  measurements. Other tantalum coupling caps originally retained linear charge + ESR; C21 and C35 now use the SSL V19 bounded nonlinear tantalum model and C12 the SSL V19 WIMA MKP model (see upgrade below).
 - Native resistors include seeded independent Johnson-current noise when
   running the plugin pipeline. Noise is held during numerical substeps.
   No unverified resistor excess-noise materials or semiconductor noise levels
@@ -36,7 +36,7 @@ prior results, and MEASUREMENTS.json for tests of this port.
   RC4558 and TL082 remain engineering macro-models. Some Gummel-Poon parameters
   are not stamped by the native solver; generator reports them.
 
-## Measured locally
+## Measured locally (initial 200/208 integration, before SSL audio-cap upgrade)
 
 1 kHz, isolated 208, -20 dB relative to .55 Vrms initial level, C15 above,
 63%-of-measured-step attack and central release regression:
@@ -76,3 +76,51 @@ The Windows CI builds an expressly offline engineering VST3 using the MKII
 host code and new runtime, not a release. Full paired SPICE/native parity,
 full-hardware timing/THD/IMD/noise/phase comparison, part provenance and
 performance remain unverified. Do not claim overall 95% or 100%.
+
+
+## SSL V19 audio-cap upgrade
+
+Ported the actual user SSL Bus Compressor v19 source at
+[jerrykilgore8995-dotcom/Testing- f04d8984](https://github.com/jerrykilgore8995-dotcom/Testing-/tree/f04d8984e0588a32a717cb932e4c7ae7033c2dac/E26E27/src).
+The source is `dielectric.hpp` (TantalumLaw, DielectricMemory) and
+`engine.hpp` (Cap::configure, mkpSidechainCap); the reference scaling policy
+comes from `tests/primary_passive_reference.py`.
+
+- C12 330nF: SSL WIMA MKP2-family polypropylene linear charge, frequency-
+  dependent series loss, 200G leakage, 0.05% DA distributed across 1ms,
+  100ms and 100s. This replaces the earlier PET charge surrogate with the
+  actual SSL film treatment; the original 160 film dielectric is not verified.
+- C21 4.7uF and C35 22uF: exact SSL bounded tantalum Q(V) and its analytic
+  dQ/dV, exact reverse-leakage current law, 150M forward leakage, three
+  DA cells (0.3%, 0.7%, 2.2% of core C at 1ms, 100ms, 100s), and a
+  series dispersive R||C loss with 0.5ms time constant. Scale the SSL
+  6.8uF/1.2-ohm ESR inversely to capacitance (1.736/0.371 ohm); the same
+  SSL calibration algorithm gives 4.7/22uF effective series C and 0.04
+  dissipation factor at 120Hz, 2.2V characterization bias. The fit bias
+  is not imposed on the MKII circuit. Source anode direction is assumed
+  to be IV/COLDINT, consistent with the positive DC bias in the saved
+  operating point; reverse behavior is evaluated at instantaneous voltage.
+- C11 and C15 remain unchanged (including the 22uF timing cap); this pass
+  modifies the three requested audio caps only. No extra output coloration
+  or digital equalization. Native compiled circuit now has 587 unknowns.
+- `ssl_cap_profiles.py` generates `ssl_passives.inc`; `--check` verifies
+  checked-in parameters. Full netlist and native solver use the same
+  resistor/charge/behavioral components; no duplicate post-processing.
+- `ssl_cap_validation.py` checked 427 independent complex impedance points
+  at 20Hz–20kHz, including 0,+2.2,-0.5V Ta biases, plus leakage DC checks.
+  Maximum AC deviation from the SSL analytical model <0.000001%.
+- Full native before/after, 44.1kHz / 600 ohms, 20/100/1000Hz, +4/+18dBu
+  and 4:1 gain control: all 10 renders had zero failed solves. Maximum
+  gain change 0.0024dB. At 1kHz/+4dBu no GR, THD 0.00286497% before
+  and 0.00286519% after. The nonlinear caps are in circuit, but topology
+  places small audio voltage across them. No artificially amplified THD.
+  The actual MKII pipeline with Johnson noise again completed 8 blocks
+  without failed solves. These are numerical tests, not proof of real-time
+  performance or hardware equivalence; the DA slow states start from the
+  saved bias, and long-term soakage isn't a complete board validation.
+- Complete measurements: `SSL_CAP_VALIDATION.json`; reproducible native
+  audio fixture `mkii/native/vintage/cap_audio_probe.cpp`.
+
+The SSL profiles themselves are representative family estimates rather than
+manufacturer-extracted vintage tantalum curves. See the source notes for
+provenance.
