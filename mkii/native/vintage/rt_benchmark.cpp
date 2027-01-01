@@ -22,6 +22,7 @@ int main(){
      double envelope=block%40<10?.8:.15;
      a[i]=float(envelope*(.57*sin(2*pi*77*t)+.19*sin(2*pi*593*t)+.11*sin(2*pi*3241*t)+.08*sin(2*pi*6771*t)+.05*sin(2*pi*12949*t)));
      b[i]=float(a[i]*.8+.07*sin(2*pi*977*t));
+     if(block>=640)a[i]=b[i]=0.f; // >4 seconds of silence after stress
    }
    mkii::native::Controls c{float(.08+.1*(block%31)/31.),float(1+(block%7)*4),float((block%9)-4)};
    #ifndef _WIN32
@@ -39,6 +40,6 @@ int main(){
  }
  double total=0;for(double v:ms)total+=v;std::sort(ms.begin(),ms.end());
  const double deadline=1000.*n/fs;
- std::cout<<std::setprecision(9)<<"{\"host_Hz\":"<<fs<<",\"channels\":2,\"block\":"<<n<<",\"blocks\":"<<blocks<<",\"average_ms\":"<<total/blocks<<",\"p99_ms\":"<<ms[int(.99*blocks)]<<",\"max_ms\":"<<ms.back()<<",\"max_thread_cpu_ms\":"<<maxCpu<<",\"deadline_ms\":"<<deadline<<",\"blocks_over_deadline\":"<<std::count_if(ms.begin(),ms.end(),[&](double v){return v>=deadline;})<<",\"latency_samples\":"<<p.latency<<",\"latency_ms\":"<<1000.*p.latency/fs<<",\"failed_solves\":"<<p.failedSolves()<<"}\n";
+ std::cout<<std::setprecision(9)<<"{\"host_Hz\":"<<fs<<",\"channels\":2,\"block\":"<<n<<",\"blocks\":"<<blocks<<",\"silence_blocks\":"<<(blocks-640)<<",\"average_ms\":"<<total/blocks<<",\"p99_ms\":"<<ms[int(.99*blocks)]<<",\"max_ms\":"<<ms.back()<<",\"max_thread_cpu_ms\":"<<maxCpu<<",\"deadline_ms\":"<<deadline<<",\"blocks_over_deadline\":"<<std::count_if(ms.begin(),ms.end(),[&](double v){return v>=deadline;})<<",\"latency_samples\":"<<p.latency<<",\"latency_ms\":"<<1000.*p.latency/fs<<",\"failed_solves\":"<<p.failedSolves()<<"}\n";
  return ms[int(.99*blocks)]>=deadline||p.failedSolves()?5:0;
 }

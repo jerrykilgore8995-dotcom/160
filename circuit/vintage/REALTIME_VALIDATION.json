@@ -716,5 +716,87 @@
     "detector_pre": 9.894662689103673e-06,
     "audio_post": 2.732882449917912e-05
   },
-  "measurement_notes": "AVX2 x86-64-v3 release target. 25 gate bundles; individual low-level harmonics and absolute worst-case wall-clock misses reported, not included in THD/p99 acceptance gate. Does not assert every parameter setting or the actual user hardware."
+  "measurement_notes": "AVX2 x86-64-v3 release target. 25 gate bundles; individual low-level harmonics and absolute worst-case wall-clock misses reported, not included in THD/p99 acceptance gate. Does not assert every parameter setting or the actual user hardware.",
+  "post_FTZ_long_silence_stress": {
+    "benchmark_pinned1": {
+      "host_Hz": 44100,
+      "channels": 2,
+      "block": 512,
+      "blocks": 1024,
+      "silence_blocks": 384,
+      "average_ms": 1.98650334,
+      "p99_ms": 4.63207,
+      "max_ms": 28.34646,
+      "max_thread_cpu_ms": 28.348411,
+      "deadline_ms": 11.6099773,
+      "blocks_over_deadline": 1,
+      "latency_samples": 128,
+      "latency_ms": 2.90249433,
+      "failed_solves": 0
+    },
+    "benchmark_pinned2": {
+      "host_Hz": 44100,
+      "channels": 2,
+      "block": 512,
+      "blocks": 1024,
+      "silence_blocks": 384,
+      "average_ms": 2.0178056,
+      "p99_ms": 5.446816,
+      "max_ms": 10.477768,
+      "max_thread_cpu_ms": 9.30967,
+      "deadline_ms": 11.6099773,
+      "blocks_over_deadline": 0,
+      "latency_samples": 128,
+      "latency_ms": 2.90249433,
+      "failed_solves": 0
+    },
+    "benchmark_silence1": {
+      "host_Hz": 44100,
+      "channels": 2,
+      "block": 512,
+      "blocks": 1024,
+      "silence_blocks": 384,
+      "average_ms": 1.7660244,
+      "p99_ms": 4.206163,
+      "max_ms": 5.204695,
+      "max_thread_cpu_ms": 5.206021,
+      "deadline_ms": 11.6099773,
+      "blocks_over_deadline": 0,
+      "latency_samples": 128,
+      "latency_ms": 2.90249433,
+      "failed_solves": 0
+    },
+    "benchmark_silence2": {
+      "host_Hz": 44100,
+      "channels": 2,
+      "block": 512,
+      "blocks": 1024,
+      "silence_blocks": 384,
+      "average_ms": 2.56555117,
+      "p99_ms": 9.391728,
+      "max_ms": 55.584174,
+      "max_thread_cpu_ms": 55.586951,
+      "deadline_ms": 11.6099773,
+      "blocks_over_deadline": 6,
+      "latency_samples": 128,
+      "latency_ms": 2.90249433,
+      "failed_solves": 0
+    },
+    "benchmark_silence3": {
+      "host_Hz": 44100,
+      "channels": 2,
+      "block": 512,
+      "blocks": 1024,
+      "silence_blocks": 384,
+      "average_ms": 2.38990173,
+      "p99_ms": 9.272274,
+      "max_ms": 14.674554,
+      "max_thread_cpu_ms": 14.67649,
+      "deadline_ms": 11.6099773,
+      "blocks_over_deadline": 3,
+      "latency_samples": 128,
+      "latency_ms": 2.90249433,
+      "failed_solves": 0
+    }
+  }
 }

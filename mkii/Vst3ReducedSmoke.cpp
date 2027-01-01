@@ -35,7 +35,7 @@ int main(int argc,char**argv){
   for(int b=0;b<blocks;++b){
    for(int c=0;c<layout.size();++c)for(int i=0;i<n;++i){
     const double t=double(b*n+i)/fs;
-    const double env=b%40<10?.55:.13;
+    const double env=b>=256?0.:(b%40<10?.55:.13); // sustained quiet-state deadline test
     audio.setSample(c,i,float(env*(.53*std::sin(2*std::numbers::pi*77*t+c)+.24*std::sin(2*std::numbers::pi*593*t)+.15*std::sin(2*std::numbers::pi*3241*t)+.08*std::sin(2*std::numbers::pi*12949*t))));
    }
    auto start=Clock::now();plugin->processBlock(audio,midi);

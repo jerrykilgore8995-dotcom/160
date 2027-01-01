@@ -11,8 +11,31 @@
 #include <atomic>
 #include <chrono>
 #include <cmath>
+#if defined(__SSE2__)
+#include <xmmintrin.h>
+#endif
 
 namespace mkii::native {
+// Very small capacitor and rational-mode states eventually enter the
+// subnormal range after a long silence. Flush only within the callback;
+// restoring MXCSR leaves the DAW's floating-point environment intact.
+class ScopedAudioFloatMode {
+public:
+    ScopedAudioFloatMode() noexcept {
+#if defined(__SSE2__)
+        saved=_mm_getcsr();_mm_setcsr(saved|0x8040u); // FTZ + DAZ
+#endif
+    }
+    ~ScopedAudioFloatMode() noexcept {
+#if defined(__SSE2__)
+        _mm_setcsr(saved);
+#endif
+    }
+private:
+#if defined(__SSE2__)
+    unsigned saved=0;
+#endif
+};
 class RealtimePipeline {
 public:
     static constexpr int latency=RateBridge::latency;
@@ -32,6 +55,7 @@ public:
     void stop() noexcept {active=0;position=0;meters={};}
     bool process(float* const* audio,int count,Controls controls,bool /*offline*/=false,bool dry=false) noexcept {
         if(active==0||count<=0)return false;
+        const ScopedAudioFloatMode floatMode;
         std::array<double,2> in{},out{};
         meters={};
         for(int i=0;i<count;++i){

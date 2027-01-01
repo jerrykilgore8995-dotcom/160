@@ -68,3 +68,10 @@ loads that actual plugin, snapshots its retained faceplate and measures
 mono/stereo 44.1kHz, 512-frame VST3 callback durations. The native
 benchmark reports both average and maximum durations and deadline
 misses; no unconditional guarantee on a specific untested DAW machine.
+
+Long-silence stress: scoped x86 SSE FTZ/DAZ prevents the filter/feedback
+states from becoming subnormal during silence, and restores the host's
+original MXCSR on return. The updated test includes 384 consecutive
+silent 512-frame blocks. Repeated stress trials are retained in
+REALTIME_VALIDATION.json, including occasional deadline overruns;
+the benchmark is not a hard real-time guarantee.
