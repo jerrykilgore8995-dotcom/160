@@ -6,6 +6,8 @@
 #include <array>
 #include <cmath>
 #include <span>
+#include <string_view>
+#include "FactoryPresets.hpp"
 
 namespace mkii {
 namespace panel {
@@ -136,9 +138,11 @@ public:
         options.onClick=[this]{
             expanded=!expanded;mix.setVisible(expanded);noise.setVisible(expanded);
             options.setButtonText(expanded?"Options ^":"Options v");
-            setSize(690,expanded?330:290);repaint();
+            setSize(690,(expanded?330:290)+headerHeight);repaint();
         };
-        setSize(690,290);
+        setupPresetBar();
+        setSize(690,290+headerHeight);
+        refreshPresetBar();
         startTimerHz(30);
     }
 
@@ -149,19 +153,29 @@ public:
     }
 
     void resized() override {
+        presetLabel.setBounds(12,6,48,26);
+        presetBox.setBounds(60,6,264,26);
+        targetLabel.setBounds(331,6,278,26);
+        aboutButton.setBounds(612,6,66,26);
         for (std::size_t i=0;i<controls.size();++i)
-            controls[i].setBounds(static_cast<int>(panel::dialX[i])-32,84,64,64);
-        power.setBounds(71,196,48,22);
-        options.setBounds(12,263,100,24);
-        mix.setBounds(72,294,390,28);
-        noise.setBounds(490,294,160,28);
+            controls[i].setBounds(static_cast<int>(panel::dialX[i])-32,84+headerHeight,64,64);
+        power.setBounds(71,196+headerHeight,48,22);
+        options.setBounds(12,263+headerHeight,100,24);
+        mix.setBounds(72,294+headerHeight,390,28);
+        noise.setBounds(490,294+headerHeight,160,28);
         for (std::size_t i=0;i<selectors.size();++i)
-            selectors[i].setBounds(199+static_cast<int>(i)*61,196,51,22);
+            selectors[i].setBounds(199+static_cast<int>(i)*61,196+headerHeight,51,22);
     }
 
     void paint(juce::Graphics& g) override {
         using namespace panel;
         g.fillAll(juce::Colours::black);
+        g.setColour(juce::Colour(0xff242321));
+        g.fillRect(0,0,getWidth(),headerHeight);
+        g.setColour(juce::Colour(0xff5e5b51));
+        g.drawHorizontalLine(headerHeight-1,0.0f,static_cast<float>(getWidth()));
+        juce::Graphics::ScopedSaveState faceplateState(g);
+        g.addTransform(juce::AffineTransform::translation(0.0f,static_cast<float>(headerHeight)));
         g.setGradientFill({juce::Colour(0xff282725),0,12,juce::Colour(0xff161514),0,247,false});
         g.fillRect(0,10,getWidth(),240);
         drawRail(g,0);
@@ -217,6 +231,157 @@ public:
     }
 
 private:
+    static constexpr int headerHeight=38;
+
+    static juce::String dbRange(const presets::Preset& p) {
+        return juce::String(p.lowGR,0)+"-"+juce::String(p.highGR,0)+" dB GR";
+    }
+    static juce::String ratioText(const presets::Preset& p) {
+        return p.ratio>=120.0f ? juce::String("Limit (120:1)") :
+            juce::String(p.ratio,p.ratio==std::floor(p.ratio)?0:1)+":1";
+    }
+    static juce::String details(const presets::Preset& p) {
+        return juce::String(p.name)+" | "+ratioText(p)+" | "+dbRange(p);
+    }
+    static juce::String fullDetails(const presets::Preset& p) {
+        return juce::String("Target gain reduction: ")+dbRange(p)+
+            "\nReference target: "+juce::String(p.nominalGR,1)+" dB at +4 dBu RMS (1 kHz)"+
+            "\nRatio: "+ratioText(p)+
+            "\nStarting threshold: "+juce::String(p.threshold,3)+" Vrms"+
+            "\nStarting output gain: "+juce::String(p.makeup,1)+" dB"+
+            "\nMix: 100%"+
+            "\nResearch references: "+juce::String(p.source)+
+            "\n\nUse the Gain Change meter. Adjust Threshold until the desired reduction is reached on your own signal. Match output by ear. The original hard-knee circuit and timing are unchanged.";
+    }
+
+    void setupPresetBar() {
+        presetLabel.setText("Preset",juce::dontSendNotification);
+        presetLabel.setColour(juce::Label::textColourId,panel::ink);
+        presetLabel.setFont(juce::Font(juce::FontOptions(13.0f,juce::Font::bold)));
+        addAndMakeVisible(presetLabel);
+        presetBox.setComponentID("factoryPresets");
+        presetBox.setName("Factory presets");
+        presetBox.setTextWhenNothingSelected("Custom - choose preset");
+        presetBox.setColour(juce::ComboBox::backgroundColourId,juce::Colour(0xff10100f));
+        presetBox.setColour(juce::ComboBox::textColourId,panel::ink);
+        presetBox.setColour(juce::ComboBox::outlineColourId,juce::Colour(0xff77736a));
+        presetBox.setColour(juce::ComboBox::arrowColourId,panel::ink);
+        std::string_view group;
+        for (std::size_t i=0;i<presets::bank.size();++i) {
+            auto& p=presets::bank[i];
+            if (group!=p.category) {
+                if (!group.empty()) presetBox.addSeparator();
+                group=p.category; presetBox.addSectionHeading(p.category);
+            }
+            presetBox.addItem(juce::String(p.name),static_cast<int>(i)+1);
+        }
+        presetBox.onChange=[this] {
+            const int id=presetBox.getSelectedId();
+            if (id>0 && id<=static_cast<int>(presets::bank.size())) applyPreset(id);
+        };
+        addAndMakeVisible(presetBox);
+        targetLabel.setName("Target gain reduction");
+        targetLabel.setComponentID("presetTarget");
+        targetLabel.setColour(juce::Label::textColourId,juce::Colour(0xffffbc73));
+        targetLabel.setFont(juce::Font(juce::FontOptions(13.0f)));
+        targetLabel.setJustificationType(juce::Justification::centredLeft);
+        addAndMakeVisible(targetLabel);
+        aboutButton.setButtonText("About");
+        aboutButton.setComponentID("presetAbout");
+        aboutButton.setName("About presets and target gain reduction");
+        aboutButton.setColour(juce::TextButton::buttonColourId,juce::Colour(0xff403d36));
+        aboutButton.setColour(juce::TextButton::textColourOffId,panel::ink);
+        aboutButton.onClick=[this] { showPresetAbout(); };
+        addAndMakeVisible(aboutButton);
+    }
+
+    void setPresetParameter(const char* id,float value) {
+        if (auto* param=processor.state.getParameter(id)) {
+            param->beginChangeGesture();
+            param->setValueNotifyingHost(param->convertTo0to1(value));
+            param->endChangeGesture();
+        }
+    }
+
+    void applyPreset(int id) {
+        const auto& p=presets::bank[static_cast<std::size_t>(id-1)];
+        lastPreset=id;
+        setPresetParameter("threshold",p.threshold);
+        setPresetParameter("ratio",p.ratio);
+        setPresetParameter("output",p.makeup);
+        setPresetParameter("mix",presets::mix);
+        // Selecting a recipe does not disable power or change the noise setting.
+        processor.meterMode=2;
+        for (std::size_t i=0;i<selectors.size();++i)
+            selectors[i].setToggleState(i==2,juce::dontSendNotification);
+        refreshPresetBar();
+        repaint();
+    }
+
+    void refreshPresetBar() {
+        const auto value=[this](const char* id){return processor.state.getRawParameterValue(id)->load();};
+        const float threshold=value("threshold"),ratio=value("ratio"),output=value("output"),wet=value("mix");
+        int matching=0;
+        for (std::size_t i=0;i<presets::bank.size();++i) {
+            const auto& p=presets::bank[i];
+            if (std::abs(threshold-p.threshold)<0.00051f && std::abs(ratio-p.ratio)<0.0051f &&
+                std::abs(output-p.makeup)<0.051f && std::abs(wet-presets::mix)<0.051f) {
+                matching=static_cast<int>(i)+1; break;
+            }
+        }
+        if (matching) {
+            lastPreset=matching;
+            if (presetBox.getSelectedId()!=matching) presetBox.setSelectedId(matching,juce::dontSendNotification);
+        } else if (presetBox.getSelectedId()!=0) {
+            presetBox.setSelectedId(0,juce::dontSendNotification);
+        }
+        if (lastPreset) {
+            const auto& p=presets::bank[static_cast<std::size_t>(lastPreset-1)];
+            if (!matching) {
+                const auto edited=juce::String(p.name)+" (edited)";
+                if (presetBox.getText()!=edited) presetBox.setText(edited,juce::dontSendNotification);
+            }
+            targetLabel.setText("Target: "+dbRange(p)+(matching?"":" (edited)"),juce::dontSendNotification);
+        } else {
+            targetLabel.setText("Use Gain Change meter",juce::dontSendNotification);
+        }
+    }
+
+    void showPresetAbout() {
+        juce::PopupMenu menu;
+        menu.addSectionHeader("Factory presets - target gain reduction");
+        menu.addItem(1001,"How to use / research sources");
+        menu.addSeparator();
+        juce::PopupMenu groupMenu;
+        std::string_view group;
+        for (std::size_t i=0;i<presets::bank.size();++i) {
+            const auto& p=presets::bank[i];
+            if (group!=p.category) {
+                if (!group.empty()) menu.addSubMenu(juce::String(group.data()),groupMenu);
+                group=p.category;
+                groupMenu.clear();
+            }
+            groupMenu.addItem(static_cast<int>(i)+1,details(p));
+        }
+        if (!group.empty()) menu.addSubMenu(juce::String(group.data()),groupMenu);
+        menu.showMenuAsync(juce::PopupMenu::Options().withTargetComponent(&aboutButton),
+            [](int result) {
+                if (result>=1 && result<=static_cast<int>(presets::bank.size())) {
+                    const auto& p=presets::bank[static_cast<std::size_t>(result-1)];
+                    juce::AlertWindow::showMessageBoxAsync(juce::MessageBoxIconType::InfoIcon,p.name,fullDetails(p));
+                } else if (result==1001) {
+                    juce::AlertWindow::showMessageBoxAsync(juce::MessageBoxIconType::InfoIcon,"About the factory presets",
+                        "30 researched starting points. Choose a preset, then play the track and adjust Threshold until Gain Change shows the target dB range. "
+                        "Thresholds were calibrated with the ratio-corrected MKII at +4 dBu RMS / -18 dBFS sine. Output gain is an initial level-match suggestion. "
+                        "All use the original hard-knee timing and 100% wet mix. The 165A Auto / later OverEasy recommendations were adapted, not duplicated. "
+                        "RMS limiting is not a true-peak ceiling.\n\n"
+                        "A: dbx 160A manual. XT: 160X/XT manuals. 165: dbx 165A manual. VU: Inner Pieces 160 family guide. "
+                        "G: Gearspace practitioner reports. K: Daddy Kev / MusicRadar. S/SOS: Sound On Sound. P: ProSoundWeb. "
+                        "Per-preset research links and calibration data are included in PRESET_RESEARCH.md.");
+                }
+            });
+    }
+
     void addButton(juce::TextButton& button,const char* name) {
         button.setButtonText(name);
         button.setName(name);
@@ -294,15 +459,16 @@ private:
     }
 
     void timerCallback() override {
+        refreshPresetBar();
         const float levels[]={processor.inputLevel.load(),processor.outputLevel.load(),-processor.gr.load()};
         const float value=power.getToggleState()?levels[processor.meterMode]:-40.0f;
         const float error=juce::jlimit(-40.0f,20.0f,value)-needleDb;
         if (std::abs(error)>0.02f) {
             needleDb+=0.28f*error;
-            repaint(432,26,237,141);
+            repaint(432,26+headerHeight,237,141);
         }
-        repaint(68,44,54,16);
-        repaint(435,229,232,14);
+        repaint(68,44+headerHeight,54,16);
+        repaint(435,229+headerHeight,232,14);
     }
 
     using SliderAttachment=juce::AudioProcessorValueTreeState::SliderAttachment;
@@ -314,6 +480,10 @@ private:
     juce::TextButton power;
     std::array<std::unique_ptr<SliderAttachment>,3> attachments;
     std::unique_ptr<ButtonAttachment> powerAttachment;
+    juce::Label presetLabel,targetLabel;
+    juce::ComboBox presetBox;
+    juce::TextButton aboutButton;
+    int lastPreset=0;
     juce::TextButton options;
     juce::Slider mix;
     juce::ToggleButton noise;
@@ -323,3 +493,4 @@ private:
     float needleDb=0;
 };
 }
+
