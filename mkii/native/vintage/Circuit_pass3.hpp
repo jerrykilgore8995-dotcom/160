@@ -528,11 +528,16 @@ private:
         }
         if (ratio!=lastRatio) {
             lastRatio=ratio;
-            double target=std::clamp(1-1/std::max(1.,ratio),0.,1.);
+            // Calibrated panel ratio denotes the measured input/output slope.
+            // The R69/R71/R72 loading, actual 200 control sensitivity and
+            // selected R30/R48 divider give a 0.99170650 full-wiper control
+            // fraction. Invert the actual trimmed pot network for each mark.
+            constexpr double fullWiperSlope=0.9917065005287282;
+            double target=std::clamp((1-1/std::max(1.,ratio))/fullWiperSlope,0.,1.);
             double lo=0,hi=1;
             for(int i=0;i<32;++i) {
                 double p=(lo+hi)*.5;
-                double a=1/(1/std::max(1.,20000*(1-p))+1./7500+1./(2400+50000*.2123));
+                double a=1/(1/std::max(1.,20000*(1-p))+1./7500+1./(2400+9042.563455578838));
                 double b=std::max(1.,20000*p);
                 if(b/(a+b)<target)lo=p;else hi=p;
             }
