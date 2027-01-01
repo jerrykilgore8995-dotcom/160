@@ -93,6 +93,13 @@ CDA1 D1 B {C*.05}
 """
     for name,cn in [('C21',4.7e-6),('C35',22e-6),('C15',22e-6),('C27',22e-6),('C28',22e-6)]:
         cm,esr,rl=ta_parameters(cn)
+        # R35/C15 were factory selected as a pair (drawing 164001).
+        # 22uF +/-0.5uF tantalum; select 22.308uF nominal equivalent
+        # while keeping 909k R35. Scale charge/DA, ESR and loss together.
+        if name=='C15':
+            cm*=1.014
+            esr/=1.014
+            rl/=1.014
         s+=f'.param {name}CM={cm:.17g} {name}ESR={esr:.17g} {name}RL={rl:.17g}\n'
     return s
 

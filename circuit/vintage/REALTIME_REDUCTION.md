@@ -18,10 +18,12 @@ remains buildable. No THAT/4301 engine is called.
   evaluated with the same BDF2 recurrence at 352.8kHz rather than using
   a generic biquad EQ. See fit_reduced.py and ReducedLinear.hpp.
 - The 208 square-law integration uses the physical circuit's log-output
-  traces (10/20/30dB step) and a fitted 35.03ms power state, finite
+  traces (10/20/30dB step) and a fitted 35.03ms power state (now
+  35.52ms following the factory-style C15 selection), finite
   high-current charging, bounded small-signal ripple, signed comparator
   transition, and measured off-state control leakage. No arbitrary
-  attack/release LUT or change to the original C15/R35 circuit. The
+  attack/release LUT. R35 remains 909k; the selected C15 is +1.4%
+  within its original tolerance. See RELEASE_CALIBRATION.md. The
   approximation has its own measured timing error, reported below.
 - The small amplitude-dependent quadratic/cubic static and derivative
   residuals are calibrated from actual 200 and driver traces and

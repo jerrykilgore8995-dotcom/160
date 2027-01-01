@@ -19,3 +19,7 @@ for c in '2 .15 -3' '4 .12 2' '10 .35 0' '20 .18 -6'; do
  set -- $c; "$dir/program" "$dir/program_$1.bin" "$1" "$2" "$3"
 done
 "$dir/benchmark" > "$dir/benchmark.json"
+
+# Explicit control-derived 1–40dB release-rate/63% recovery sweep.
+bash "$src/run_release_calibration.sh" "$dir/release-sweep" reduced
+cp "$dir/release-sweep/report.json" "$dir/release-sweep.json"

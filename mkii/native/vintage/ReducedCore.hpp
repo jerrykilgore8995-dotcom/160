@@ -74,7 +74,12 @@ public:
         post.prepare(reduced::audio_post,reduced::audio_post_direct,fs);
         // Reduced 208 state, fitted to actual log-output trajectory from
         // all three reference step traces. No step-dependent rate constants.
-        ap=-std::expm1(-1/(fs*.0350323548));
+        // Factory-selected C15: main capacitance +1.4%, ESR and dielectric
+        // resistance scaled to the same tantalum profile. The physical
+        // 200/208 MNA measured release time scales by this same factor.
+        // Preserve square-law target feedback and finite charge headroom.
+        constexpr double c15Selection=1.014;
+        ap=-std::expm1(-1/(fs*.0350323548*c15Selection));
         fastA=-std::expm1(-1545.7153/fs);fastB=-std::expm1(-76266.2585/fs);
         shelf1=shelf2=offShelf=0.;offA=-std::expm1(-440./fs);initialized=false; qPrev=cPrev=qDerLP=cDerLP=0;derAlpha=-std::expm1(-2*3.141592653589793*18000/fs);coeffClock=0;
         power=.00000967498901;gr=0;above=false;failure=0;
