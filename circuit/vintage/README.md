@@ -305,3 +305,11 @@ now has a datasheet-derived base-spreading resistor, including its Johnson
 noise, without changing detector timing. See `PORT_NOISE_REFINEMENT.md`
 and `PORT_NOISE_REFINEMENT.json` for the measured results, references,
 factory-alignment distinction and limitations.
+
+## Real-time MKII Windows VST3
+
+The synchronous reduced 200/208 engine and existing MKII GUI are now
+built by `.github/workflows/mkii-vintage-realtime.yml`. The full physical
+solver remains the engineering reference. See `REALTIME_REDUCTION.md`,
+`REALTIME_REFERENCE.json`, and `REALTIME_VALIDATION.json` for the
+reduced-model derivation, actual matched test matrix and CPU measurements.

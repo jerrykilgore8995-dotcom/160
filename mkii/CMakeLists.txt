@@ -40,3 +40,13 @@ if(MKII_NATIVE_RUNTIME)
         target_compile_definitions(${target} PRIVATE MKII_NATIVE=1 NOMINMAX)
     endforeach()
 endif()
+
+
+if(MKII_REDUCED_RUNTIME)
+    juce_add_console_app(Vst3ReducedSmoke)
+    target_sources(Vst3ReducedSmoke PRIVATE Vst3ReducedSmoke.cpp)
+    target_compile_features(Vst3ReducedSmoke PRIVATE cxx_std_20)
+    target_compile_definitions(Vst3ReducedSmoke PRIVATE JUCE_PLUGINHOST_VST3=1 JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 NOMINMAX)
+    target_link_libraries(Vst3ReducedSmoke PRIVATE juce::juce_audio_processors juce::juce_gui_basics
+                                                  juce::juce_recommended_config_flags)
+endif()

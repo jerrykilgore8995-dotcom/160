@@ -30,7 +30,8 @@ public:
 
     bool prepare(double rate,int channels,int hostBlock) {
         if (!instance || !api->prepare(instance,rate,channels,hostBlock)) return false;
-        delay=playbackLatency(hostBlock);
+        // The reduced synchronous runtime reports its exact converter latency.
+        delay=api->latency<512?api->latency:playbackLatency(hostBlock);
         return true;
     }
     void stop() {if (instance) api->stop(instance);}
@@ -61,3 +62,4 @@ private:
 };
 
 }
+

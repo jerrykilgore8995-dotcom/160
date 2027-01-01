@@ -20,7 +20,7 @@ int main(int argc,char**argv){
     const int factor=ref?ref:1,delay=ref?0:mkii::native::RateBridge::latency;
     const int total=(warm+n+delay)*factor;
     mkii::native::RateBridge bridge;
-    mkii::native::Solver core;
+    mkii::native::BridgeCore core;
     if(ref?!core.prepare(fs*ref):!bridge.prepare(fs))return 2;
     if(std::abs(hz*n/fs-std::round(hz*n/fs))>1e-8)return 4;
     std::complex<double> z=0,k2=0,k3=0;double gr=0;

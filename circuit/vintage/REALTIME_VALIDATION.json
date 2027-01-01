@@ -1,0 +1,720 @@
+{
+  "reference_commit": "16de5335c295b0de85635bcf309ccb98b6ee841a",
+  "response": {
+    "u_10000_4": {
+      "hz": 10000,
+      "input_dBu": 4,
+      "reference": {
+        "host_Hz": 44100,
+        "internal_factor": 8,
+        "actual_rate_bridge": true,
+        "hz": 10000,
+        "input_dBu": 4,
+        "ratio": 1,
+        "gain_dB": -0.211029310463,
+        "phase_deg": -17.3838411101,
+        "K2_pct": 0.0249743693064,
+        "K3_pct": 0,
+        "GR_dB": 0,
+        "failed_solves": 0,
+        "seconds": 20.951662611
+      },
+      "optimized": {
+        "host_Hz": 44100,
+        "internal_factor": 8,
+        "actual_rate_bridge": true,
+        "hz": 10000,
+        "input_dBu": 4,
+        "ratio": 1,
+        "gain_dB": -0.207065901592,
+        "phase_deg": -17.3791213778,
+        "K2_pct": 0.0243302514607,
+        "K3_pct": 0,
+        "GR_dB": 0,
+        "failed_solves": 0,
+        "seconds": 0.002778694
+      },
+      "amplitude_error_percent": 0.045640843183814006,
+      "phase_error_deg": 0.00471973229999989,
+      "K2_error_percent": -2.5791155636308183,
+      "K3_error_percent": null,
+      "THD_K2_K3_error_percent": -2.5791155636308183
+    },
+    "u_1000_-18": {
+      "hz": 1000,
+      "input_dBu": -18,
+      "reference": {
+        "host_Hz": 44100,
+        "internal_factor": 8,
+        "actual_rate_bridge": true,
+        "hz": 1000,
+        "input_dBu": -18,
+        "ratio": 1,
+        "gain_dB": -0.364255425173,
+        "phase_deg": -1.18453794247,
+        "K2_pct": 0.000615743082404,
+        "K3_pct": 0.000243226791226,
+        "GR_dB": 0,
+        "failed_solves": 0,
+        "seconds": 10.932420563
+      },
+      "optimized": {
+        "host_Hz": 44100,
+        "internal_factor": 8,
+        "actual_rate_bridge": true,
+        "hz": 1000,
+        "input_dBu": -18,
+        "ratio": 1,
+        "gain_dB": -0.363987704405,
+        "phase_deg": -1.18472201055,
+        "K2_pct": 0.000611561160463,
+        "K3_pct": 0.000316926948984,
+        "GR_dB": 0,
+        "failed_solves": 0,
+        "seconds": 0.005754855
+      },
+      "amplitude_error_percent": 0.003082296749190583,
+      "phase_error_deg": -0.00018406808000004382,
+      "K2_error_percent": -0.6791666947637998,
+      "K3_error_percent": 30.301003185755015,
+      "THD_K2_K3_error_percent": 4.042303714979001
+    },
+    "u_1000_-8": {
+      "hz": 1000,
+      "input_dBu": -8,
+      "reference": {
+        "host_Hz": 44100,
+        "internal_factor": 8,
+        "actual_rate_bridge": true,
+        "hz": 1000,
+        "input_dBu": -8,
+        "ratio": 1,
+        "gain_dB": -0.365038784361,
+        "phase_deg": -1.18455247859,
+        "K2_pct": 0.00122178176943,
+        "K3_pct": 0.00028979654957,
+        "GR_dB": 0,
+        "failed_solves": 0,
+        "seconds": 11.46680783
+      },
+      "optimized": {
+        "host_Hz": 44100,
+        "internal_factor": 8,
+        "actual_rate_bridge": true,
+        "hz": 1000,
+        "input_dBu": -8,
+        "ratio": 1,
+        "gain_dB": -0.363988157088,
+        "phase_deg": -1.1847397146,
+        "K2_pct": 0.00120508824683,
+        "K3_pct": 0.000308124930533,
+        "GR_dB": 0,
+        "failed_solves": 0,
+        "seconds": 0.006415752
+      },
+      "amplitude_error_percent": 0.012096525056115581,
+      "phase_error_deg": -0.0001872360100001469,
+      "K2_error_percent": -1.366326050828881,
+      "K3_error_percent": 6.324568387786411,
+      "THD_K2_K3_error_percent": -0.9416269150779422
+    },
+    "u_1000_12": {
+      "hz": 1000,
+      "input_dBu": 12,
+      "reference": {
+        "host_Hz": 44100,
+        "internal_factor": 8,
+        "actual_rate_bridge": true,
+        "hz": 1000,
+        "input_dBu": 12,
+        "ratio": 1,
+        "gain_dB": -0.370209516678,
+        "phase_deg": -1.18343067668,
+        "K2_pct": 0.00426609022859,
+        "K3_pct": 0.00167417216817,
+        "GR_dB": 0,
+        "failed_solves": 0,
+        "seconds": 10.96280979
+      },
+      "optimized": {
+        "host_Hz": 44100,
+        "internal_factor": 8,
+        "actual_rate_bridge": true,
+        "hz": 1000,
+        "input_dBu": 12,
+        "ratio": 1,
+        "gain_dB": -0.364046893342,
+        "phase_deg": -1.18373385954,
+        "K2_pct": 0.00431269065679,
+        "K3_pct": 0.00182069412169,
+        "GR_dB": 0,
+        "failed_solves": 0,
+        "seconds": 0.004819186
+      },
+      "amplitude_error_percent": 0.07097499847668054,
+      "phase_error_deg": -0.0003031828599999731,
+      "K2_error_percent": 1.0923451146836571,
+      "K3_error_percent": 8.751904750642204,
+      "THD_K2_K3_error_percent": 2.1477600199583557
+    },
+    "u_1000_18": {
+      "hz": 1000,
+      "input_dBu": 18,
+      "reference": {
+        "host_Hz": 44100,
+        "internal_factor": 8,
+        "actual_rate_bridge": true,
+        "hz": 1000,
+        "input_dBu": 18,
+        "ratio": 1,
+        "gain_dB": -0.37181270474,
+        "phase_deg": -1.18279007083,
+        "K2_pct": 0.00958297326618,
+        "K3_pct": 0.00131071553227,
+        "GR_dB": 0,
+        "failed_solves": 0,
+        "seconds": 11.612957465
+      },
+      "optimized": {
+        "host_Hz": 44100,
+        "internal_factor": 8,
+        "actual_rate_bridge": true,
+        "hz": 1000,
+        "input_dBu": 18,
+        "ratio": 1,
+        "gain_dB": -0.36408178447,
+        "phase_deg": -1.18386774098,
+        "K2_pct": 0.00944871110866,
+        "K3_pct": 0.0015853231619,
+        "GR_dB": 0,
+        "failed_solves": 0,
+        "seconds": 0.007972274
+      },
+      "amplitude_error_percent": 0.08904513050143059,
+      "phase_error_deg": -0.001077670149999932,
+      "K2_error_percent": -1.401049066825999,
+      "K3_error_percent": 20.950970891022624,
+      "THD_K2_K3_error_percent": -0.9451049477391837
+    },
+    "u_1000_4": {
+      "hz": 1000,
+      "input_dBu": 4,
+      "reference": {
+        "host_Hz": 44100,
+        "internal_factor": 8,
+        "actual_rate_bridge": true,
+        "hz": 1000,
+        "input_dBu": 4,
+        "ratio": 1,
+        "gain_dB": -0.368124260395,
+        "phase_deg": -1.18437851514,
+        "K2_pct": 0.00294018398192,
+        "K3_pct": 0.000707316163894,
+        "GR_dB": 0,
+        "failed_solves": 0,
+        "seconds": 9.908738046
+      },
+      "optimized": {
+        "host_Hz": 44100,
+        "internal_factor": 8,
+        "actual_rate_bridge": true,
+        "hz": 1000,
+        "input_dBu": 4,
+        "ratio": 1,
+        "gain_dB": -0.364006518293,
+        "phase_deg": -1.18439455784,
+        "K2_pct": 0.00298462939677,
+        "K3_pct": 0.000698141119603,
+        "GR_dB": 0,
+        "failed_solves": 0,
+        "seconds": 0.004618429
+      },
+      "amplitude_error_percent": 0.04741849692078137,
+      "phase_error_deg": -1.60426999999963e-05,
+      "K2_error_percent": 1.5116542067879823,
+      "K3_error_percent": -1.2971631017858254,
+      "THD_K2_K3_error_percent": 1.3600043092546032
+    },
+    "u_100_4": {
+      "hz": 100,
+      "input_dBu": 4,
+      "reference": {
+        "host_Hz": 44100,
+        "internal_factor": 8,
+        "actual_rate_bridge": true,
+        "hz": 100,
+        "input_dBu": 4,
+        "ratio": 1,
+        "gain_dB": -0.386455182847,
+        "phase_deg": 3.22936216272,
+        "K2_pct": 0.000837000949468,
+        "K3_pct": 0.000437062316894,
+        "GR_dB": 0,
+        "failed_solves": 0,
+        "seconds": 20.205519688
+      },
+      "optimized": {
+        "host_Hz": 44100,
+        "internal_factor": 8,
+        "actual_rate_bridge": true,
+        "hz": 100,
+        "input_dBu": 4,
+        "ratio": 1,
+        "gain_dB": -0.382342467543,
+        "phase_deg": 3.2285923097,
+        "K2_pct": 0.00087241839223,
+        "K3_pct": 0.000360021841139,
+        "GR_dB": 0,
+        "failed_solves": 0,
+        "seconds": 0.019681476
+      },
+      "amplitude_error_percent": 0.04736059634424805,
+      "phase_error_deg": -0.0007698530199999887,
+      "K2_error_percent": 4.231469842956748,
+      "K3_error_percent": -17.626885864352502,
+      "THD_K2_K3_error_percent": -0.048491278209539246
+    },
+    "u_20000_4": {
+      "hz": 20000,
+      "input_dBu": 4,
+      "reference": {
+        "host_Hz": 44100,
+        "internal_factor": 8,
+        "actual_rate_bridge": true,
+        "hz": 20000,
+        "input_dBu": 4,
+        "ratio": 1,
+        "gain_dB": -0.560564471526,
+        "phase_deg": -38.0372529129,
+        "K2_pct": 0,
+        "K3_pct": 0,
+        "GR_dB": 0,
+        "failed_solves": 0,
+        "seconds": 12.574259875
+      },
+      "optimized": {
+        "host_Hz": 44100,
+        "internal_factor": 8,
+        "actual_rate_bridge": true,
+        "hz": 20000,
+        "input_dBu": 4,
+        "ratio": 1,
+        "gain_dB": -0.556102711693,
+        "phase_deg": -38.0294516662,
+        "K2_pct": 0,
+        "K3_pct": 0,
+        "GR_dB": 0,
+        "failed_solves": 0,
+        "seconds": 0.014273772
+      },
+      "amplitude_error_percent": 0.05138110396931683,
+      "phase_error_deg": 0.007801246699997932,
+      "K2_error_percent": null,
+      "K3_error_percent": null,
+      "THD_K2_K3_error_percent": null
+    },
+    "u_20_4": {
+      "hz": 20,
+      "input_dBu": 4,
+      "reference": {
+        "host_Hz": 44100,
+        "internal_factor": 8,
+        "actual_rate_bridge": true,
+        "hz": 20,
+        "input_dBu": 4,
+        "ratio": 1,
+        "gain_dB": -0.631003572799,
+        "phase_deg": 16.5921403135,
+        "K2_pct": 0.0113458063391,
+        "K3_pct": 0.00798169558643,
+        "GR_dB": 0,
+        "failed_solves": 0,
+        "seconds": 22.959874436
+      },
+      "optimized": {
+        "host_Hz": 44100,
+        "internal_factor": 8,
+        "actual_rate_bridge": true,
+        "hz": 20,
+        "input_dBu": 4,
+        "ratio": 1,
+        "gain_dB": -0.627510462398,
+        "phase_deg": 16.5920859147,
+        "K2_pct": 0.0113798377645,
+        "K3_pct": 0.00732170097815,
+        "GR_dB": 0,
+        "failed_solves": 0,
+        "seconds": 0.025869674
+      },
+      "amplitude_error_percent": 0.040224007372757775,
+      "phase_error_deg": -5.439879999968866e-05,
+      "K2_error_percent": 0.29994717328041265,
+      "K3_error_percent": -8.26885216472154,
+      "THD_K2_K3_error_percent": -2.4534567041171296
+    },
+    "u_5000_4": {
+      "hz": 5000,
+      "input_dBu": 4,
+      "reference": {
+        "host_Hz": 44100,
+        "internal_factor": 8,
+        "actual_rate_bridge": true,
+        "hz": 5000,
+        "input_dBu": 4,
+        "ratio": 1,
+        "gain_dB": -0.286498134284,
+        "phase_deg": -7.97786789207,
+        "K2_pct": 0.0121800791291,
+        "K3_pct": 0.00311094030907,
+        "GR_dB": 0,
+        "failed_solves": 0,
+        "seconds": 11.324939732
+      },
+      "optimized": {
+        "host_Hz": 44100,
+        "internal_factor": 8,
+        "actual_rate_bridge": true,
+        "hz": 5000,
+        "input_dBu": 4,
+        "ratio": 1,
+        "gain_dB": -0.282731327188,
+        "phase_deg": -7.97617035967,
+        "K2_pct": 0.0122793178777,
+        "K3_pct": 0.00302369615602,
+        "GR_dB": 0,
+        "failed_solves": 0,
+        "seconds": 0.003291528
+      },
+      "amplitude_error_percent": 0.04337637416678142,
+      "phase_error_deg": 0.0016975323999997016,
+      "K2_error_percent": 0.8147627576811312,
+      "K3_error_percent": -2.804430313099804,
+      "THD_K2_K3_error_percent": 0.5968650690836963
+    }
+  },
+  "timing": {
+    "10": {
+      "reference": {
+        "input_step_dB": 10,
+        "threshold_Vrms": 0.1,
+        "ratio": 120,
+        "low_atten_dB": 0.447348233,
+        "high_atten_dB": 10.190332,
+        "GR_delta_dB": 9.74298379,
+        "attack_ms": 15.5091371,
+        "central_release_dB_per_s": 82.4160576,
+        "failed_solves": 0
+      },
+      "optimized": {
+        "input_step_dB": 10,
+        "threshold_Vrms": 0.1,
+        "ratio": 120,
+        "low_atten_dB": 0.536927944,
+        "high_atten_dB": 10.2201325,
+        "GR_delta_dB": 9.68320458,
+        "attack_ms": 15.5432608,
+        "central_release_dB_per_s": 82.8366692,
+        "failed_solves": 0
+      },
+      "attack_error_percent": 0.22002320167766598,
+      "release_error_percent": 0.5103515167413253,
+      "GR_delta_error_percent": -0.6135616284341561
+    },
+    "20": {
+      "reference": {
+        "input_step_dB": 20,
+        "threshold_Vrms": 0.1,
+        "ratio": 120,
+        "low_atten_dB": 0.44737354,
+        "high_atten_dB": 19.937408,
+        "GR_delta_dB": 19.4900344,
+        "attack_ms": 6.69709498,
+        "central_release_dB_per_s": 108.715071,
+        "failed_solves": 0
+      },
+      "optimized": {
+        "input_step_dB": 20,
+        "threshold_Vrms": 0.1,
+        "ratio": 120,
+        "low_atten_dB": 0.536953117,
+        "high_atten_dB": 19.9490412,
+        "GR_delta_dB": 19.4120881,
+        "attack_ms": 6.65054461,
+        "central_release_dB_per_s": 108.878778,
+        "failed_solves": 0
+      },
+      "attack_error_percent": -0.6950830194138891,
+      "release_error_percent": 0.15058353776911115,
+      "GR_delta_error_percent": -0.39992900166456735
+    },
+    "30": {
+      "reference": {
+        "input_step_dB": 30,
+        "threshold_Vrms": 0.1,
+        "ratio": 120,
+        "low_atten_dB": 0.447451179,
+        "high_atten_dB": 29.674928,
+        "GR_delta_dB": 29.2274768,
+        "attack_ms": 2.99938763,
+        "central_release_dB_per_s": 116.827623,
+        "failed_solves": 0
+      },
+      "optimized": {
+        "input_step_dB": 30,
+        "threshold_Vrms": 0.1,
+        "ratio": 120,
+        "low_atten_dB": 0.537030419,
+        "high_atten_dB": 29.6850004,
+        "GR_delta_dB": 29.14797,
+        "attack_ms": 2.88162879,
+        "central_release_dB_per_s": 116.913655,
+        "failed_solves": 0
+      },
+      "attack_error_percent": -3.9260960744843754,
+      "release_error_percent": 0.07364011848465246,
+      "GR_delta_error_percent": -0.27202758741049493
+    }
+  },
+  "imd": {
+    "0": {
+      "reference": {
+        "mode": 0,
+        "noise_mask": 0,
+        "GR_dB": 0,
+        "AM_IMD_pct": 0.0360953776,
+        "sideband_RSS_pct": 0.0302514004,
+        "sideband_abs_sum_pct": 0.0586192416,
+        "failed_solves": 0
+      },
+      "optimized": {
+        "mode": 0,
+        "noise_mask": 0,
+        "GR_dB": 0,
+        "AM_IMD_pct": 0.0372133877,
+        "sideband_RSS_pct": 0.0293279024,
+        "sideband_abs_sum_pct": 0.056053017,
+        "failed_solves": 0
+      },
+      "RSS_error_percent": -3.052744625997539,
+      "AM_error_percent": 3.097377488024966
+    },
+    "1": {
+      "reference": {
+        "mode": 1,
+        "noise_mask": 0,
+        "GR_dB": 9.98320726,
+        "AM_IMD_pct": 1.5738385,
+        "sideband_RSS_pct": 1.11340354,
+        "sideband_abs_sum_pct": 1.63759779,
+        "failed_solves": 0
+      },
+      "optimized": {
+        "mode": 1,
+        "noise_mask": 0,
+        "GR_dB": 9.99808809,
+        "AM_IMD_pct": 1.58144412,
+        "sideband_RSS_pct": 1.11884636,
+        "sideband_abs_sum_pct": 1.64308166,
+        "failed_solves": 0
+      },
+      "RSS_error_percent": 0.48884522138308295,
+      "AM_error_percent": 0.48325288776454034
+    }
+  },
+  "limiting_thd": {
+    "100": {
+      "reference": {
+        "mode": 2,
+        "noise_mask": 0,
+        "GR_dB": 9.53935183,
+        "hz": 100,
+        "output_dBu": 3.95348517,
+        "K2_pct": 0.0262236052,
+        "K3_pct": 0.575864387,
+        "THD_pct": 0.576507174,
+        "failed_solves": 0
+      },
+      "optimized": {
+        "mode": 2,
+        "noise_mask": 0,
+        "GR_dB": 9.55205431,
+        "hz": 100,
+        "output_dBu": 3.94022616,
+        "K2_pct": 0.0258613378,
+        "K3_pct": 0.578251197,
+        "THD_pct": 0.578864998,
+        "failed_solves": 0
+      },
+      "THD_error_percent": 0.4089843294820872,
+      "K2_error_percent": -1.3814553614466485,
+      "K3_error_percent": 0.4144743196283329
+    },
+    "1000": {
+      "reference": {
+        "mode": 2,
+        "noise_mask": 0,
+        "GR_dB": 9.71989466,
+        "hz": 1000,
+        "output_dBu": 3.81041847,
+        "K2_pct": 0.0242233376,
+        "K3_pct": 0.0625876222,
+        "THD_pct": 0.0671210437,
+        "failed_solves": 0
+      },
+      "optimized": {
+        "mode": 2,
+        "noise_mask": 0,
+        "GR_dB": 9.72974474,
+        "hz": 1000,
+        "output_dBu": 3.8007969,
+        "K2_pct": 0.025098603,
+        "K3_pct": 0.0629504156,
+        "THD_pct": 0.0677695084,
+        "failed_solves": 0
+      },
+      "THD_error_percent": 0.9661123609733258,
+      "K2_error_percent": 3.6133146243232828,
+      "K3_error_percent": 0.5796567871530378
+    }
+  },
+  "noise": {
+    "-20": {
+      "reference_linearized_uV_RMS": 38.716690820787086,
+      "optimized_runtime_uV_RMS": 39.35430178684338,
+      "error_percent": 1.6468632843847253
+    },
+    "0": {
+      "reference_linearized_uV_RMS": 89.06602249709215,
+      "optimized_runtime_uV_RMS": 89.06791386388969,
+      "error_percent": 0.0021235559245935676
+    },
+    "20": {
+      "reference_linearized_uV_RMS": 381.9162961512843,
+      "optimized_runtime_uV_RMS": 380.5938234565863,
+      "error_percent": -0.34627291582608466
+    }
+  },
+  "program": {
+    "2": {
+      "output_RMS_error_percent": -0.5795263840074338,
+      "GR_RMS_error_percent": 0.6357550088749386,
+      "frames": 27342,
+      "sample_aligned_waveform_RMS_error_percent": 0.6189372527571898
+    },
+    "4": {
+      "output_RMS_error_percent": -0.13550060329565738,
+      "GR_RMS_error_percent": 0.11784154500422694,
+      "frames": 27342,
+      "sample_aligned_waveform_RMS_error_percent": 0.4217900651020539
+    },
+    "10": {
+      "output_RMS_error_percent": 0.06208688313276145,
+      "GR_RMS_error_percent": 0.04138664534725223,
+      "frames": 27342,
+      "sample_aligned_waveform_RMS_error_percent": 0.519547047795913
+    },
+    "20": {
+      "output_RMS_error_percent": -0.13389638234523327,
+      "GR_RMS_error_percent": 0.06937835153972838,
+      "frames": 27342,
+      "sample_aligned_waveform_RMS_error_percent": 0.5433472044037748
+    }
+  },
+  "benchmark": {
+    "host_Hz": 44100,
+    "channels": 2,
+    "block": 512,
+    "blocks": 1024,
+    "average_ms": 1.85133198,
+    "p99_ms": 4.72776,
+    "max_ms": 10.751432,
+    "max_thread_cpu_ms": 10.75303,
+    "deadline_ms": 11.6099773,
+    "blocks_over_deadline": 0,
+    "latency_samples": 128,
+    "latency_ms": 2.90249433,
+    "failed_solves": 0
+  },
+  "checks": {
+    "u_10000_4": true,
+    "u_1000_-18": true,
+    "u_1000_-8": true,
+    "u_1000_12": true,
+    "u_1000_18": true,
+    "u_1000_4": true,
+    "u_100_4": true,
+    "u_20000_4": true,
+    "u_20_4": true,
+    "u_5000_4": true,
+    "timing10": true,
+    "timing20": true,
+    "timing30": true,
+    "imd0": true,
+    "imd1": true,
+    "thd100": true,
+    "thd1000": true,
+    "noise-20": true,
+    "noise0": true,
+    "noise20": true,
+    "program2": true,
+    "program4": true,
+    "program10": true,
+    "program20": true,
+    "benchmark_p99": true
+  },
+  "pass_count": 25,
+  "total_count": 25,
+  "repeat_benchmarks": [
+    {
+      "host_Hz": 44100,
+      "channels": 2,
+      "block": 512,
+      "blocks": 1024,
+      "average_ms": 2.05482189,
+      "p99_ms": 5.349516,
+      "max_ms": 36.645271,
+      "max_thread_cpu_ms": 36.647857,
+      "deadline_ms": 11.6099773,
+      "blocks_over_deadline": 2,
+      "latency_samples": 128,
+      "latency_ms": 2.90249433,
+      "failed_solves": 0
+    },
+    {
+      "host_Hz": 44100,
+      "channels": 2,
+      "block": 512,
+      "blocks": 1024,
+      "average_ms": 1.75537888,
+      "p99_ms": 4.160004,
+      "max_ms": 4.875481,
+      "max_thread_cpu_ms": 4.876744,
+      "deadline_ms": 11.6099773,
+      "blocks_over_deadline": 0,
+      "latency_samples": 128,
+      "latency_ms": 2.90249433,
+      "failed_solves": 0
+    },
+    {
+      "host_Hz": 44100,
+      "channels": 2,
+      "block": 512,
+      "blocks": 1024,
+      "average_ms": 2.06529629,
+      "p99_ms": 5.668074,
+      "max_ms": 79.766079,
+      "max_thread_cpu_ms": 79.769637,
+      "deadline_ms": 11.6099773,
+      "blocks_over_deadline": 2,
+      "latency_samples": 128,
+      "latency_ms": 2.90249433,
+      "failed_solves": 0
+    }
+  ],
+  "linearized_rational_fit": {
+    "audio_pre": 5.792572139748102e-06,
+    "detector_pre": 9.894662689103673e-06,
+    "audio_post": 2.732882449917912e-05
+  },
+  "measurement_notes": "AVX2 x86-64-v3 release target. 25 gate bundles; individual low-level harmonics and absolute worst-case wall-clock misses reported, not included in THD/p99 acceptance gate. Does not assert every parameter setting or the actual user hardware."
+}

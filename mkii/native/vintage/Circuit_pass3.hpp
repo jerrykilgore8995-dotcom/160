@@ -261,6 +261,7 @@ public:
     unsigned refinedSamples() const { return subdivisions; }
     double rawOutput() const { return x[deck.out]-x[deck.outMinus]; }
 #ifdef MKII_REFERENCE_EXPORT
+    double diagnosticNode(int index) const { return x.at(index); }
     // Destructive offline diagnostic. Extract two raw, uneliminated MNA
     // Jacobians at the settled operating point, with integration disabled
     // or a unit-scaled charge derivative. It is not used by the runtime.
