@@ -1,0 +1,48 @@
+name: Original 1976 dbx 160 bench reproduction
+on:
+  push:
+    branches: [mkii-1976-bench]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [THAT, vintage]
+    runs-on: windows-2022
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy
+      - if: matrix.model == 'THAT'
+        uses: actions/download-artifact@v4
+        with:
+          name: 160-MKII-Windows-x64-VST3-HF-Calibrated-Warm-Start
+          run-id: 44507416484
+          github-token: ${{ github.token }}
+          path: old
+      - if: matrix.model == 'vintage'
+        uses: actions/download-artifact@v4
+        with:
+          name: 160-MKII-200-208-RealTime-Windows-x64
+          run-id: 53153480751
+          github-token: ${{ github.token }}
+          path: new
+      - name: Historical bench signal protocol on the original released native DSP
+        shell: pwsh
+        run: |
+          $env:FORD_FULL_JSONL = "ford-full.jsonl"
+          if ("${{ matrix.model }}" -eq "THAT") { python -u measurement/ford1976.py old - }
+          else { python -u measurement/ford1976.py - new }
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: 1976-bench-${{ matrix.model }}
+          path: ford-full.jsonl
