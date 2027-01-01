@@ -1,4 +1,4 @@
-name: MKII THAT vs 200-208 direct DLL measurement
+name: MKII matched 10 dB timing versus input level
 on:
   push:
     branches: [mkii-ab-comparison]
@@ -31,10 +31,10 @@ jobs:
       - name: Directly test both shipped native DLLs at calibrated levels
         shell: pwsh
         run: |
-          python -u measurement/compare_mkii.py old new | Tee-Object -FilePath AB-results.jsonl
+          python -u measurement/sweep_10db.py old new | Tee-Object -FilePath matched-10db-results.jsonl
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: MKII-THAT-vs-200-208-measurements
-          path: AB-results.jsonl
+          name: MKII-matched-10dB-timing
+          path: matched-10db-results.jsonl
