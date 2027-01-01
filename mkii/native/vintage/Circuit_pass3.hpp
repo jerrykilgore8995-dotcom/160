@@ -215,6 +215,32 @@ public:
     unsigned fallbackCount() const {return pivotFallbacks;}
     unsigned refinedSamples() const { return subdivisions; }
     double rawOutput() const { return x[deck.out]-x[deck.outMinus]; }
+#ifdef MKII_REFERENCE_EXPORT
+    // Destructive offline diagnostic. Extract two raw, uneliminated MNA
+    // Jacobians at the settled operating point, with integration disabled
+    // or a unit-scaled charge derivative. It is not used by the runtime.
+    void exportContinuousLinearization(std::ostream& out) {
+        const auto write=[&](const auto& v){out.write(reinterpret_cast<const char*>(&v),sizeof(v));};
+        const auto vec=[&](const std::vector<double>& v){
+            out.write(reinterpret_cast<const char*>(v.data()),v.size()*sizeof(double));
+        };
+        const auto stamp=[&](double input,double scale){
+            inverse=scale;history1=history2=0;
+            supply(input,.2,1,0);
+            matrix.resize(deck.size);diodeStorage.clear();bjtStorage.clear();
+            stampLinear();stampNonlinear<true>();
+        };
+        write(deck.size);write(deck.out);write(deck.outMinus);
+        const double fullScale=fullScalePeakVolts, scale=1e6,eps=1e-4;
+        write(fullScale);write(scale);write(eps);
+        for(double a:{0.,scale}){
+            stamp(0,a);vec(matrix.rawDense());
+            stamp(eps,a);auto hi=matrix.rhs;
+            stamp(-eps,a);for(int i=0;i<deck.size;++i)hi[i]=(hi[i]-matrix.rhs[i])/(2*eps);
+            vec(hi);
+        }
+    }
+#endif
 
 private:
     struct History { double previous, older; };

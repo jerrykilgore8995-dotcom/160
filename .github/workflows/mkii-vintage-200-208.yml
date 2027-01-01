@@ -9,7 +9,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update && sudo apt-get install -y libngspice0 libsuitesparse-dev python3-numpy
+      - run: sudo apt-get update && sudo apt-get install -y libngspice0 libsuitesparse-dev python3-numpy python3-scipy
       - name: Verify SSL and ceramic passive profiles and SPICE impedance
         working-directory: circuit/vintage
         run: |
@@ -23,6 +23,9 @@ jobs:
         run: |
           g++ -std=c++20 -O3 -DMKII_USE_UMFPACK -I staging/generated mkii/native/vintage/probe_rate.cpp -lumfpack -o staging/probe
           g++ -std=c++20 -O2 -pthread -DMKII_USE_UMFPACK -I staging/generated mkii/native/vintage/pipeline_probe.cpp -lumfpack -o staging/pipeline
+          g++ -std=c++20 -O3 -DMKII_USE_UMFPACK -I staging/generated mkii/native/vintage/rate_response_probe.cpp -lumfpack -o staging/rate-response
+          g++ -std=c++20 -O3 -DMKII_USE_UMFPACK -I staging/generated mkii/native/vintage/continuous_ac_probe.cpp -lumfpack -o staging/continuous-ac
+          g++ -std=c++20 -O3 -pthread -DMKII_USE_UMFPACK -I staging/generated mkii/native/vintage/pipeline_response_probe.cpp -lumfpack -o staging/pipeline-response
       - name: Run transistor circuit and pipeline tests
         run: |
           set -o pipefail
@@ -30,6 +33,16 @@ jobs:
           staging/probe 44100 512 .1259 4 .2 0 | tee staging/compression.json
           staging/probe 44100 512 .5 4 .2 0 | tee staging/hot.json
           staging/pipeline | tee staging/pipeline.txt
+      - name: Validate physical circuit response at a 44.1kHz host rate
+        run: |
+          set -o pipefail
+          staging/continuous-ac staging/continuous-ac.bin
+          python3 mkii/native/vintage/continuous_ac_probe.py staging/continuous-ac.bin > staging/continuous-ac.json
+          for hz in 1000 20000; do
+            staging/rate-response "$hz" 4 0 > "staging/bridge-$hz.json"
+            staging/pipeline-response "$hz" > "staging/runtime-$hz.json"
+          done
+          python3 mkii/native/vintage/validate_rate_response.py staging
       - name: Run detector timing from SPICE
         working-directory: circuit/vintage
         run: |

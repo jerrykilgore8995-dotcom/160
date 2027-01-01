@@ -198,3 +198,96 @@ no hardware or paired SPICE high-frequency equivalence claimed. The
 actual MKII offline pipeline with resistor noise also passed with zero
 failed solves. The native circuit remains too slow for the real-time
 buffer deadline. Parallel-render wall times are not a CPU benchmark.
+
+## Host-rate numerical response correction
+
+The connected circuit and all passive and semiconductor values are unchanged.
+The prior single host-grid BDF2 derivative has the symbol
+`D(z)=(1.5-2z^-1+0.5z^-2)/T`; near Nyquist its large real part physically
+misrepresents lossless charge derivatives as dissipative conductances.
+This is why the old native output lost 6.69dB at 20kHz (relative to 1kHz).
+No post-emulation EQ is used.
+
+The default vintage processing path now reconstructs the input with an
+8-phase Kaiser-windowed sinc, takes eight implicit physical circuit steps per
+host sample, and low-pass filters the internal output before decimation.
+At 44.1kHz the internal circuit rate is 352.8kHz; user audio remains 44.1kHz.
+The reconstruction radius is 48 host samples, output radius 80, Kaiser
+beta 10.5, decimator cutoff 21.025kHz. The existing host pipeline reserve
+accounts for the exact 128 host samples of filter delay by publishing aligned
+output indices and aligned gain-reduction readings. This does not add
+latency to the existing reported pipeline reserve (whose API remains as before).
+The separate raw `Solver` is retained for numerical reference fixtures.
+
+A continuous small-signal reference was obtained by extracting uneliminated
+conductance and charge Jacobians at the settled zero-signal native operating
+point and solving the complex MNA system G+j*w*C. It evaluates the same
+physical deck without time-stepping, but does not independently validate
+every native semiconductor approximation against ngspice or hardware.
+The large-signal test is at +4dBu, 1:1, differential 600-ohm output. Phase
+is measured after removing only the exact reconstruction/decimation delay.
+
+| Frequency | Prior 1x relative to 1kHz | Corrected 8x host path | Continuous analog reference |
+|---|---:|---:|---:|
+| 20Hz | -0.264dB | -0.263dB | -0.266dB |
+| 100Hz | -0.018dB | -0.018dB | -0.018dB |
+| 1kHz | 0dB | 0dB | 0dB |
+| 5kHz | -0.019dB | +0.079dB | +0.079dB |
+| 10kHz | -1.348dB | +0.147dB | +0.151dB |
+| 15kHz | -4.391dB | +0.051dB | +0.082dB |
+| 20kHz | -6.691dB | -0.226dB | -0.118dB |
+
+20kHz native phase -38.809 degrees vs continuous -37.316 degrees;
+16x fine-step reference -0.137dB relative to 1kHz. At the actual noisy
+pipeline's 512-sample latency fixture, measured gain at 20kHz -0.475826dB
+absolute vs -0.250206dB at 1kHz. Zero failed solves or underruns in that
+offline test. The corrected native pass meets the 1977 factory alignment
+response criterion (within 1dB at 30Hz-20kHz at tested frequency points)
+and the 1976 hardware review's 0.5dB envelope at the tested points.
+
+The much finer integration has substantially higher cost. It is NOT a
+real-time-qualified release or a claim of a 512-frame processing deadline.
+The small-signal complex MNA reference and finite-transient 16x reference
+are independent of the host reconstruction/decimation path.
+
+## 208 20dB mid-step investigation (no unconditional timing fit)
+
+The factory manual gives nominal 15/5/3ms at 10/20/30dB, no specified carrier
+frequency or detailed timing fixture. The original 208/209 replacement
+supplier publishes a 35ms small-increment time constant and 120dB/s
+large-step release, consistent with the selected 22uF tantalum and 909k
+reference path (factory BOM calls out 22uF +/-0.5uF). With the ideal
+square-law RMS dynamic, the 63% dB step time is
+
+`t = -tau * ln(1 - (10^(0.63*step/10)-1)/(10^(step/10)-1))`.
+
+For tau=35ms the 10/20/30dB results are 15.777/6.678/2.793ms respectively.
+The actual physical 208 SPICE circuit at 0.5dB gives 34.307ms (close to
+the small-increment limit), and at 1dB gives 33.125ms.
+A 35-case transistor/passive sensitivity sweep confirms that changing
+CA3083 beta, leakage, high-current rolloff, series resistance, stray
+capacitance, QOUT model or the C15 profile does not yield a physically
+qualified 5ms result. The speculative NF=.95 case weakens the steady
+20dB tracking to 18.28dB, and only reaches 6.316ms. The ideal C15 case
+gives 6.422ms. Measured Q11+Q12 collector currents sum to about 0.725mA
+in the first 1ms of the 20dB increase and fall to 0.093mA at 6.5ms;
+QOUT is near 16.4uA. No distinct mid-step path is present in the schematic.
+
+Corrected complete 44.1kHz host-path output timing after the rate bridge:
+
+| Step | Prior complete circuit | Corrected full path |
+|---|---:|---:|
+| 10dB | 15.507ms | 15.510ms |
+| 20dB | 6.697ms | 6.698ms |
+| 30dB | 2.999ms | 3.000ms |
+
+Large-step release 116.894dB/s vs 116.893dB/s before. All three tests
+zero failed solves. The 20dB nominal remains unmatched; the circuit's
+published small-signal law predicts the observed time, not 5ms. Setting
+the time constant to 26.2ms solely to force the 20dB point would ruin the
+10 and 30dB timings and the release. No arbitrary detector-rate LUT,
+threshold-local correction, or unsupported device law was added.
+All detailed test results are in `RATE_AND_TIMING_VALIDATION.json`;
+fixtures `rate_response_probe.cpp`, `continuous_ac_probe.cpp/.py`,
+`pipeline_response_probe.cpp`, `rate_timing_probe.cpp`,
+`circuit/vintage/timing_sensitivity.py`, `rms_small_step.py`.

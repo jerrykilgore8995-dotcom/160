@@ -6,7 +6,7 @@
 #endif
 
 #ifdef MKII_VINTAGE
-#include "vintage/Circuit_pass3.hpp"
+#include "vintage/RateBridge.hpp"
 #else
 #include "Circuit.hpp"
 #endif
@@ -54,6 +54,9 @@ public:
         stop();
         if (channels<1 || channels>2 || delaySamples<128 || delaySamples>=static_cast<int>(capacity)-512)
             return false;
+        #ifdef MKII_VINTAGE
+        if(delaySamples<RateBridge::latency)return false;
+#endif
         delay=static_cast<std::uint64_t>(delaySamples);
         for (int i=0;i<channels;++i) {
             auto& v=voices[i];
@@ -270,19 +273,35 @@ private:
                 for (;next<end;++next) {
                     const auto& s=input[next&(capacity-1)];
                     const auto& k=s.settings;
-                    auto& out=output[next&(capacity-1)];
                     const auto wet=solver.step(s.value,k.threshold,k.ratio,k.makeup);
+#ifdef MKII_VINTAGE
+                    // The solver result has the exact FIR delay; publish
+                    // against the original input index, not processing index.
+                    // Existing host reserve accounts for the lookahead.
+                    if(next<RateBridge::latency)continue;
+                    auto& out=output[(next-RateBridge::latency)&(capacity-1)];
+#else
+                    auto& out=output[next&(capacity-1)];
+#endif
                     out.value=static_cast<float>(outputResponse.process(wet));
                     out.gainReductionDb=static_cast<float>(solver.gainReductionDb());
                     out.aboveThreshold=solver.aboveThreshold();
                 }
                 failed.store(solver.failures(),std::memory_order_relaxed);
+#ifdef MKII_VINTAGE
+                completed.store(next>RateBridge::latency?next-RateBridge::latency:0,std::memory_order_release);
+#else
                 completed.store(next,std::memory_order_release);
+#endif
             }
         }
         std::atomic<int> ready{0};
         double sampleRate=44100;
+#ifdef MKII_VINTAGE
+        RateBridge solver;
+#else
         Solver solver;
+#endif
         OutputResponse outputResponse;
         std::array<Input,capacity> input{};
         std::array<Output,capacity> output{};

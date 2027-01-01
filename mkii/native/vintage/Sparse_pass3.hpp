@@ -346,6 +346,10 @@ public:
     }
     void addSlot(int slot,double value) { entries[slot]+=value; }
 
+#ifdef MKII_REFERENCE_EXPORT
+    // Only valid before factorization; used by continuous-time AC fixture.
+    const std::vector<double>& rawDense() const { return dense; }
+#endif
     int operationCount() const { return static_cast<int>(activeUpdates.size()); }
     std::vector<double> rhs, x;
 
