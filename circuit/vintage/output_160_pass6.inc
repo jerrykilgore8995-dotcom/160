@@ -1,13 +1,17 @@
 * Original OA6 differential driver with feedback from both output legs.
 * C21 is upstream in full_160.cir. R81 in RF input renamed R82 based on BOM.
-R33 0 OA6N 10k
+* Representative in-tolerance 160 unit, selected against 25 ohm nominal
+* and 26.3 ohm independently measured port impedance. Original nominal
+* designations and tolerances retained in comments; no added resistor.
+* R33 and R89 5%; R83 and R92 1%; R84 unchanged.
+R33 0 OA6N 10.2k
 R81O 0 OA6C22 100k
 XC22 OA6C22 OA6N CAP_DISC_Y5P C=150p
 XC25 OA6N OA6DRV CAP_DISC_N750 C=10p
 R84 HOTINT OA6N 22.1k
-R83 DRIVER_IN OA6P 10k
+R83 DRIVER_IN OA6P 9.91k
 XC23 OA6P 0 CAP_DISC_Y5P C=100p
-R92 COLDINT OA6P 22.1k
+R92 COLDINT OA6P 22.3k
 R103 COLDINT 0 2.4k
 XC35 COLDINT OUTMINUS CAP_SSL_TA CM={C35CM} ESR={C35ESR} RL={C35RL}
 R93 OUTMINUS 0 100
@@ -32,6 +36,6 @@ Q14 VP24 BP EP BC341
 Q8 VN24 BN EN BC361_P5
 R88 EP HOTINT 22
 R90 EN HOTINT 22
-R89 HOTINT OUTPLUS 22
+R89 HOTINT OUTPLUS 23
 * Muting/startup omitted for powered audio operation.
 RLOAD OUTPLUS OUTMINUS {LOAD}

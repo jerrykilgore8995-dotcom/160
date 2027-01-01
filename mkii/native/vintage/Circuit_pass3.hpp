@@ -264,14 +264,14 @@ public:
     // Destructive offline diagnostic. Extract two raw, uneliminated MNA
     // Jacobians at the settled operating point, with integration disabled
     // or a unit-scaled charge derivative. It is not used by the runtime.
-    void exportContinuousLinearization(std::ostream& out) {
+    void exportContinuousLinearization(std::ostream& out,double makeup=0.) {
         const auto write=[&](const auto& v){out.write(reinterpret_cast<const char*>(&v),sizeof(v));};
         const auto vec=[&](const std::vector<double>& v){
             out.write(reinterpret_cast<const char*>(v.data()),v.size()*sizeof(double));
         };
         const auto stamp=[&](double input,double scale){
             inverse=scale;history1=history2=0;
-            supply(input,.2,1,0);
+            supply(input,.2,1,makeup);
             matrix.resize(deck.size);diodeStorage.clear();bjtStorage.clear();
             stampLinear();stampNonlinear<true>();
         };

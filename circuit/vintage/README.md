@@ -296,3 +296,12 @@ All detailed test results are in `RATE_AND_TIMING_VALIDATION.json`;
 fixtures `rate_response_probe.cpp`, `continuous_ac_probe.cpp/.py`,
 `pipeline_response_probe.cpp`, `rate_timing_probe.cpp`,
 `circuit/vintage/timing_sensitivity.py`, `rms_small_step.py`.
+
+## Port and noise refinement
+
+Selected within-tolerance input shunts and output feedback resistor values
+fit the original hardware bridge and output impedance. The 200 NPN proxy
+now has a datasheet-derived base-spreading resistor, including its Johnson
+noise, without changing detector timing. See `PORT_NOISE_REFINEMENT.md`
+and `PORT_NOISE_REFINEMENT.json` for the measured results, references,
+factory-alignment distinction and limitations.

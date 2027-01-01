@@ -1,0 +1,388 @@
+{
+  "baseline_commit": "ae3dfc54e0e27426be24e85d689442308235a35e",
+  "host_rate_Hz": 44100,
+  "internal_rate_Hz": 352800,
+  "temperature_K": 300.15,
+  "engineering_realization": {
+    "R33_ohm": [
+      10000,
+      10200
+    ],
+    "R83_ohm": [
+      10000,
+      9910
+    ],
+    "R92_ohm": [
+      22100,
+      22300
+    ],
+    "R89_ohm": [
+      22,
+      23
+    ],
+    "input_rf_C9_C10_C19_C20_pF": [
+      1000,
+      955
+    ],
+    "D200N_base_spreading_ohm": [
+      0,
+      530
+    ],
+    "timing_network": "unchanged"
+  },
+  "ports": {
+    "reference_source": "Studio Sound Feb. 1976, pp. 40, 42; dbx 160/161 owner manual",
+    "response": [
+      {
+        "hz": 20,
+        "input_parallel_R_ohm": 44400.183647744685,
+        "input_parallel_C_pF": 864.9072234020072,
+        "input_abs_Z_ohm": 44399.66666565833,
+        "output_R_ohm": 25.605809246365254,
+        "output_X_ohm": -4.056096275104096,
+        "output_abs_Z_ohm": 25.92507250046097,
+        "gain_dB": -0.6293961039168884,
+        "phase_deg": 16.596018352021677
+      },
+      {
+        "hz": 100,
+        "input_parallel_R_ohm": 44399.516032359264,
+        "input_parallel_C_pF": 864.8695083119763,
+        "input_abs_Z_ohm": 44386.598604005456,
+        "output_R_ohm": 25.495508175002175,
+        "output_X_ohm": -0.815618482219365,
+        "output_abs_Z_ohm": 25.508550931210117,
+        "gain_dB": -0.3823708642607766,
+        "phase_deg": 3.2293054225660476
+      },
+      {
+        "hz": 1000,
+        "input_parallel_R_ohm": 44339.16295813994,
+        "input_parallel_C_pF": 864.5402077467198,
+        "input_abs_Z_ohm": 43106.47819537846,
+        "output_R_ohm": 25.406075749419788,
+        "output_X_ohm": -0.0547270245834344,
+        "output_abs_Z_ohm": 25.406134692874396,
+        "gain_dB": -0.3640862248459736,
+        "phase_deg": -1.1841139127846287
+      },
+      {
+        "hz": 1592,
+        "input_parallel_R_ohm": 44249.03243485483,
+        "input_parallel_C_pF": 864.3186851419578,
+        "input_abs_Z_ohm": 41328.021865075956,
+        "output_R_ohm": 25.317830895285685,
+        "output_X_ohm": 0.016602232550168405,
+        "output_abs_Z_ohm": 25.31783633876339,
+        "gain_dB": -0.3568720320040035,
+        "phase_deg": -2.22891718282145
+      },
+      {
+        "hz": 5000,
+        "input_parallel_R_ohm": 43004.686325405084,
+        "input_parallel_C_pF": 862.8512486761483,
+        "input_abs_Z_ohm": 27999.901456464624,
+        "output_R_ohm": 24.308809765442263,
+        "output_X_ohm": 0.7197595333713699,
+        "output_abs_Z_ohm": 24.319463110815995,
+        "gain_dB": -0.2826501215480061,
+        "phase_deg": -7.95451116940957
+      },
+      {
+        "hz": 10000,
+        "input_parallel_R_ohm": 39370.48033570918,
+        "input_parallel_C_pF": 858.7618985709204,
+        "input_abs_Z_ohm": 16768.118889555877,
+        "output_R_ohm": 22.545761214701315,
+        "output_X_ohm": 3.2848449641040904,
+        "output_abs_Z_ohm": 22.783800279771814,
+        "gain_dB": -0.20317989528701755,
+        "phase_deg": -17.182005528207966
+      },
+      {
+        "hz": 20000,
+        "input_parallel_R_ohm": 29803.213757487854,
+        "input_parallel_C_pF": 843.3582325518214,
+        "input_abs_Z_ohm": 8995.697452160111,
+        "output_R_ohm": 21.247034848833778,
+        "output_X_ohm": 10.575839040580448,
+        "output_abs_Z_ohm": 23.733623012086092,
+        "gain_dB": -0.4521992165061525,
+        "phase_deg": -36.566577236435805
+      }
+    ],
+    "error_percent": {
+      "bridge_input_R": 0.7950624939745632,
+      "bridge_input_C": 0.5021726909253177,
+      "bridge_input_abs_Z": 0.6306946926827983,
+      "nominal_output_abs_Z_1k": 1.6245387714975745,
+      "review_output_abs_Z_1592": -3.7344625902532735
+    }
+  },
+  "old_1k_ports": {
+    "input_ohms_differential": 42987.73768924701,
+    "output_unloaded_ohms_differential": 21.944555966510833
+  },
+  "old_input_bridge_estimate": {
+    "R_ohm": 44234.85995852935,
+    "C_pF": 905.0441723855558
+  },
+  "noise_before_dBu_EIN": -79.08656855569451,
+  "noise_after": {
+    "gain_1k_dB": -0.36408622484702036,
+    "linearized_PSD_source_counts": {
+      "johnson": 562,
+      "excess": 101,
+      "junction_channel": 370,
+      "regulated_psu": 2
+    },
+    "linearized_band_output_uV_rms": {
+      "johnson": 34.8369346734652,
+      "excess": 0.05786670956751262,
+      "junction_channel": 81.97029921814934,
+      "regulated_psu": 0.10508824973152311
+    },
+    "linearized_band_EIN_dBu": -78.42770666402967,
+    "johnson_only_EIN_dBu": -86.58114914251995,
+    "factory_typical_EIN_dBm": -78,
+    "linearized_output_uV_rms_excludes_deterministic_ripple": 89.06602249709215,
+    "runtime_band_output_uV_rms": 89.08981089104581,
+    "runtime_band_EIN_dBu": -78.42538708389752,
+    "runtime_harmonic_uV_rms": {
+      "60": 3.085753013651517,
+      "120": 7.6423553221282345,
+      "240": 3.689652160331182,
+      "360": 2.366629554897031,
+      "480": 2.7580216579269408,
+      "600": 3.2199771830391595
+    },
+    "runtime_samples": 8820,
+    "runtime_vs_linearized_rms_error_percent": 0.026708719314871843
+  },
+  "noise_voltage_match_percent_before": 88.24123387736465,
+  "noise_voltage_match_percent_after": 95.22054126201141,
+  "output_noise_after_dBu": -78.78947330874453,
+  "gain_dependent_noise_sweep_linearized": {
+    "linear": {
+      "gain_1k_dB": -0.36408622484702036,
+      "linearized_PSD_source_counts": {
+        "johnson": 562,
+        "excess": 101,
+        "junction_channel": 370,
+        "regulated_psu": 2
+      },
+      "linearized_band_output_uV_rms": {
+        "johnson": 34.8369346734652,
+        "excess": 0.05786670956751262,
+        "junction_channel": 81.97029921814934,
+        "regulated_psu": 0.10508824973152311
+      },
+      "linearized_band_EIN_dBu": -78.42770666402967,
+      "johnson_only_EIN_dBu": -86.58114914251995,
+      "factory_typical_EIN_dBm": -78,
+      "linearized_output_uV_rms_excludes_deterministic_ripple": 89.06602249709215
+    },
+    "min": {
+      "gain_1k_dB": -20.354570502054408,
+      "linearized_PSD_source_counts": {
+        "johnson": 562,
+        "excess": 101,
+        "junction_channel": 370,
+        "regulated_psu": 2
+      },
+      "linearized_band_output_uV_rms": {
+        "johnson": 16.973524899882594,
+        "excess": 0.007993907658734709,
+        "junction_channel": 34.79772000288962,
+        "regulated_psu": 0.01480822137748294
+      },
+      "linearized_band_EIN_dBu": -65.67349894088609,
+      "johnson_only_EIN_dBu": -72.83602271161614,
+      "factory_typical_EIN_dBm": -78,
+      "linearized_output_uV_rms_excludes_deterministic_ripple": 38.716690820787086
+    },
+    "max": {
+      "gain_1k_dB": 19.625089680247324,
+      "linearized_PSD_source_counts": {
+        "johnson": 562,
+        "excess": 101,
+        "junction_channel": 370,
+        "regulated_psu": 2
+      },
+      "linearized_band_output_uV_rms": {
+        "johnson": 170.08024642882816,
+        "excess": 0.5532299605656554,
+        "junction_channel": 341.9521678762218,
+        "regulated_psu": 1.0843717017349233
+      },
+      "linearized_band_EIN_dBu": -85.77175993302583,
+      "johnson_only_EIN_dBu": -92.798046201817,
+      "factory_typical_EIN_dBm": -78,
+      "linearized_output_uV_rms_excludes_deterministic_ripple": 381.9162961512843
+    }
+  },
+  "comparison_noise_reference": {
+    "factory_typical_EIN_dBm": -78,
+    "factory_alignment_max_output_noise_dBm": -80,
+    "review_zero_gain_EIN_dBm": -85,
+    "review_max_gain_EIN_dBm": -93.8,
+    "review_min_gain_EIN_dBm": -60,
+    "review_actual_gain_max_dB": 23.8,
+    "review_actual_gain_min_dB": -23
+  },
+  "timing_before": [
+    {
+      "input_step_dB": 10,
+      "threshold_Vrms": 0.1,
+      "ratio": 120,
+      "low_atten_dB": 0.329396556,
+      "high_atten_dB": 10.076722,
+      "GR_delta_dB": 9.74732546,
+      "attack_ms": 15.5097716,
+      "central_release_dB_per_s": 82.4538157,
+      "failed_solves": 0
+    },
+    {
+      "input_step_dB": 20,
+      "threshold_Vrms": 0.1,
+      "ratio": 120,
+      "low_atten_dB": 0.329422336,
+      "high_atten_dB": 19.8291363,
+      "GR_delta_dB": 19.4997139,
+      "attack_ms": 6.69798168,
+      "central_release_dB_per_s": 108.768726,
+      "failed_solves": 0
+    },
+    {
+      "input_step_dB": 30,
+      "threshold_Vrms": 0.1,
+      "ratio": 120,
+      "low_atten_dB": 0.329501424,
+      "high_atten_dB": 29.5744672,
+      "GR_delta_dB": 29.2449657,
+      "attack_ms": 3.00014112,
+      "central_release_dB_per_s": 116.89406,
+      "failed_solves": 0
+    }
+  ],
+  "timing_after": [
+    {
+      "input_step_dB": 10,
+      "threshold_Vrms": 0.1,
+      "ratio": 120,
+      "low_atten_dB": 0.447348233,
+      "high_atten_dB": 10.190332,
+      "GR_delta_dB": 9.74298379,
+      "attack_ms": 15.5091371,
+      "central_release_dB_per_s": 82.4160576,
+      "failed_solves": 0
+    },
+    {
+      "input_step_dB": 20,
+      "threshold_Vrms": 0.1,
+      "ratio": 120,
+      "low_atten_dB": 0.44737354,
+      "high_atten_dB": 19.937408,
+      "GR_delta_dB": 19.4900344,
+      "attack_ms": 6.69709498,
+      "central_release_dB_per_s": 108.715071,
+      "failed_solves": 0
+    },
+    {
+      "input_step_dB": 30,
+      "threshold_Vrms": 0.1,
+      "ratio": 120,
+      "low_atten_dB": 0.447451179,
+      "high_atten_dB": 29.674928,
+      "GR_delta_dB": 29.2274768,
+      "attack_ms": 2.99938763,
+      "central_release_dB_per_s": 116.827623,
+      "failed_solves": 0
+    }
+  ],
+  "actual_pipeline_response": [
+    {
+      "hz": 1000,
+      "host_rate": 44100,
+      "declared_test_latency_samples": 512,
+      "gain_dB": -0.368105541995,
+      "phase_deg": -1.18448193721,
+      "failed_solves": 0,
+      "underrun_samples": 0
+    },
+    {
+      "hz": 20000,
+      "host_rate": 44100,
+      "declared_test_latency_samples": 512,
+      "gain_dB": -0.560610936786,
+      "phase_deg": -38.0383995358,
+      "failed_solves": 0,
+      "underrun_samples": 0
+    }
+  ],
+  "deterministic_8x_harmonic_and_IMD": [
+    {
+      "mode": 0,
+      "noise_mask": 0,
+      "GR_dB": 0,
+      "AM_IMD_pct": 0.0360953776,
+      "sideband_RSS_pct": 0.0302514004,
+      "sideband_abs_sum_pct": 0.0586192416,
+      "failed_solves": 0
+    },
+    {
+      "mode": 1,
+      "noise_mask": 0,
+      "GR_dB": 9.98320726,
+      "AM_IMD_pct": 1.5738385,
+      "sideband_RSS_pct": 1.11340354,
+      "sideband_abs_sum_pct": 1.63759779,
+      "failed_solves": 0
+    },
+    {
+      "mode": 2,
+      "noise_mask": 0,
+      "GR_dB": 9.53935183,
+      "hz": 100,
+      "output_dBu": 3.95348517,
+      "K2_pct": 0.0262236052,
+      "K3_pct": 0.575864387,
+      "THD_pct": 0.576507174,
+      "failed_solves": 0
+    },
+    {
+      "mode": 2,
+      "noise_mask": 0,
+      "GR_dB": 9.71989466,
+      "hz": 1000,
+      "output_dBu": 3.81041847,
+      "K2_pct": 0.0242233376,
+      "K3_pct": 0.0625876222,
+      "THD_pct": 0.0671210437,
+      "failed_solves": 0
+    },
+    {
+      "host_Hz": 44100,
+      "internal_factor": 8,
+      "actual_rate_bridge": true,
+      "hz": 1000,
+      "input_dBu": 4,
+      "ratio": 1,
+      "gain_dB": -0.368124260395,
+      "phase_deg": -1.18437851514,
+      "K2_pct": 0.00294018398192,
+      "K3_pct": 0.000707316163894,
+      "GR_dB": 0,
+      "failed_solves": 0,
+      "seconds": 8.022607603
+    }
+  ],
+  "inputs_sha256": {
+    "native_pass9_fixed_rail.cir": "fff4a6389147f7c0e08361e1f2316d806be40a64aceec4954a5928b14f5ba465",
+    "models.lib": "1099b6a383e1a906966152e16636a8e42712f5f75268047427dcb62251b45a2a",
+    "output_160_pass6.inc": "3c9da99021dd810114e12addc235838beebf844363e545f4a102c7ec8cd28c75",
+    "dbx208_pass8_stray_candidate.cir": "add87952e04e33154399c6af04ddae739394d01078ff359fadda2950d1e9cba1",
+    "control_160.inc": "ad03683db2135e0c6970c19e9fccb798a786745b1d0d3c7b6d03b5f3a2a2bd33"
+  },
+  "verification": "Port and timing gate PASS; stochastic actual output agrees with continuous noise prediction. Hardware sample variation and exact transistor package parameters not verified. Not real-time qualified."
+}
